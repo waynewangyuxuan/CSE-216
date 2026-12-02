@@ -1,5 +1,6 @@
 % Supplementary details for the final paper: method, results, limitations and process text that the paper does not carry.
 \documentclass[manuscript,screen]{acmart}
+\geometry{twoside=false}
 
 \usepackage{longtable}
 \usepackage{graphicx}
@@ -23,7 +24,7 @@
 \maketitle
 \renewcommand{\thefigure}{S\arabic{figure}}\renewcommand{\thetable}{S\arabic{table}}
 
-This file holds the full data funnel, coding procedure, further results, further limitations and process record behind the paper. Like the paper, it contains no dataset text, narratives are paraphrases, and every label comes from AI coders.
+This file holds the full data funnel, coding procedure, further results, and further limitations behind the paper. Like the paper, it contains no dataset text, narratives are paraphrases, and every label comes from AI coders.
 
 \section{Method Details}
 
@@ -75,7 +76,7 @@ Strength is \emph{strong} when the window shows a signature a source names and c
 The qualitative analysis was deductive, in the manner of directed content analysis \cite{hsieh2005}: categories were fixed by the rule table before the new labels were read, and session types were then derived from the data. Agreement is Cohen's $\kappa$ \cite{cohen1960}, with bootstrapped intervals \cite{efron1994} over 2,000 draws and sessions as the resampling unit where sessions matter; prior studies that code prompts also report $\kappa$ \cite{jelson2026chi,poquet2026}. Order claims are tested against a within-session shuffle, reordering each session's categories 2,000 times \cite{good2005}, which holds a session's make-up fixed and moves only its order. Outcome links are Spearman correlations \cite{spearman1904} with two-sided permutation $p$ values across sessions. Session archetypes come from optimal-matching distance between category sequences \cite{abbott2000} and average-linkage clustering, with the number of clusters chosen by best mean silhouette \cite{rousseeuw1987} over 3 to 7. A logistic regression with 1,000 session-cluster bootstraps tests the next-window prediction.
 % src: analysis/results/mining.md preamble, s1, s3, s8; sessions/REPORT.md
 
-Agents worked in Claude Code. Analysis scripts are Python, with NumPy and Matplotlib; the WildChat ranker used the \code{BAAI/bge-small-en-v1.5} embedding model. Data preparation, coding and analysis ran on November 6--7, 2026, and the paper was first drafted on November 8 and revised through November 23. Each stage's numbers rerun from saved labels by script, with no model calls, and repeat runs gave byte-identical outputs; numbers in the schematic figures and some figure labels are typed from those results files. Fresh agents with no access to the working agent's reasoning checked each stage against a stated gate, and a skeptic agent tried to refute each claim in the results.
+Agents worked in Claude Code. Analysis scripts are Python, with NumPy and Matplotlib; the WildChat ranker used the \code{BAAI/bge-small-en-v1.5} embedding model. Data preparation, coding and analysis ran on November 6--7, 2026, and the paper was first drafted on November 8. Each stage's numbers rerun from saved labels by script, with no model calls, and repeat runs gave byte-identical outputs; numbers in the schematic figures and some figure labels are typed from those results files. Fresh agents with no access to the working agent's reasoning checked each stage against a stated gate, and a skeptic agent tried to refute each claim in the results.
 % src: analysis/scripts/run_all.sh; analysis/SKEPTIC_T.md; git log dates
 
 
@@ -154,25 +155,6 @@ The findings suggest specific changes for a future version: split R16, since req
 
 \paragraph{Procedure.} Some procedural details reduce what the rule freeze can prove. Final labels for later windows were in git when the rule table was last frozen, and the record that no agent read them rests on agents' briefs and on mapping each late change to a critic finding. Fifty-two NIRVANA windows keep labels coded from shorter views, and a small share of labels rest on reading outside the protocol. Agreement on \code{verification} for editor windows is weak (0.48, interval 0.17 to 0.69), and 20 windows with an unsettled field go to indeterminate as the frozen rules require. \code{V2} to \code{V4} occur so rarely that the framework's distinction between kinds of check has little data behind it. The comparison with existing frameworks reflects ratings by the project's own agent, corrected by a critic.
 % src: inference/FROZEN.md; sessions/REPORT.md; wildchat/REPORT.md; analysis/results/out_of_sample.md s5
-
-\section{Process Record}
-
-\paragraph{The promise to be the primary coder was reversed.} My proposal said ``I remain the primary coder,'' with an LLM as a consistency check. On November 6 I chose agent-led work and kept a blind human coding set of 20 windows. The instructions for that set estimated 90 minutes to 2 hours, not the planned hour, and said the task could not be delegated. I delegated it anyway, to a Fable 5.1 agent. With more time, I would code those 20 windows myself before seeing any AI output. \emph{What I learned:} the one step that later steps could not replace was the one I gave up, and the cost of a human check should be estimated before it is promised.
-
-\paragraph{The research-writing sample fell short and could not be reproduced.} The proposal targeted research writing, and Milestone 1 reported 42 clear and 40 possible candidates from a draw of 2,000 records, pending human verification. A rebuild could not reproduce the counts: the original draw method was lost, a new LLM pass gave 41 clear and 69 possible on the rebuilt draw, and keyword rules gave 3 and 15. Of the 41 clear conversations, 21 were not in English. Milestone 1's count was below the proposal's target of 100 and no person had verified it, and too few genuine research-writing conversations was the risk the proposal had named. On November 7 I widened the scope to formal long-form writing, and an agent wrote and committed the new definition before any record was labeled. \emph{What I learned:} a construct has to be defined and tested for precision before its count is reported.
-
-\paragraph{A priming mistake before blind coding.} A report written for me held the frequency of check codes back until after blind coding, because a critic agent noticed that telling a coder those rates could prime them toward ``no check.'' I nevertheless heard the pilot's frequencies before those 20 windows were coded. This became moot only because I did not then code. \emph{What I learned:} a blind protocol has to cover what is said in conversation with agents, as well as which files can be opened.
-
-\paragraph{A shared git index swept files into one commit.} Parallel agent sessions shared a checkout. On November 7, a checkpoint commit for the rule table swept in 27 WildChat files that another session had staged. Their names were printed, their contents were not opened by that session, and a parent session confirmed that they held no dataset text. Because the rules were meant to be frozen before new labels were read, this needed a logged account rather than a quiet fix. \emph{What I learned:} running work in parallel moves the risk to whatever the workers still share, so commits afterward named their paths.
-
-\paragraph{Sources and search tools refused automated access.} The PubMed Central copy of the Bastani paper was blocked by reCAPTCHA, so agents did not bypass it; they read a working-paper version instead. Google Scholar's \code{robots.txt} disallows automated queries, Semantic Scholar returned HTTP 429 on every query, and SSRN showed a bot check. The logged search used OpenAlex and arXiv, and 11 Scholar queries were listed for a person to run. \emph{What I learned:} the version actually read must be recorded with the citation, because it is not always the version of record.
-
-\paragraph{Early work was lost, and a coder view was too short.} The original proposal-stage files, screening data and pilot cases were lost, so the search protocol was built after the seed list existed, and Milestone 1's ``77 students'' turned out to be 71 students with windows. Separately, coders in the first sample saw only the last three earlier turns, and a gate review showed that 10 windows reused text from AI turns nobody had shown them. The 18 windows with unseen turns were recoded with full history. \emph{What I learned:} keep records of how a selection was made from the first day, and state every limit of what a coder can see, including limits that seem harmless.
-
-\paragraph{Review agents caught real errors.} Gates failed repeatedly: the codebook needed three critic passes, and in the first analysis pass a skeptic refuted 3 of 13 findings, including a persistence effect produced by how the shuffle moved closing-turn windows. A later skeptic reworded 10 of 23 claims. \emph{What I learned:} a fresh reviewer who cannot see the worker's reasoning finds things the worker cannot, and that kind of review should be planned for from the start.
-
-\paragraph{Some agents broke the reading protocol.} One WildChat coder batch read ahead on 24 windows, and its labels were not redone. Two NIRVANA adjudicators each read one later part early, and those rulings were redone by fresh agents with the same result. One WildChat adjudicator read some long parts only partly, and those rulings were not redone. Transcript audits and critic reads of the transcripts found these, except one NIRVANA breach, which its adjudicator reported and the first audit script missed. \emph{What I learned:} a rule enforced only by instruction will sometimes be broken, so the audit has to be planned along with the rule.
-
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{refs}
