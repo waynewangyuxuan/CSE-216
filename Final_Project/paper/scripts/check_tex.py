@@ -69,7 +69,8 @@ def main():
             continue
         if re.search(r"(?<!\\)[#]", clean) and "\\newcommand" not in clean:
             problems.append(f"line {number}: unescaped #")
-        if re.search(r"(?<!\\)_", clean) and not re.search(r"\\(label|ref|includegraphics|bibliography|graphicspath)|ccs|fig\d", clean):
+        prose = re.sub(r"\\input\{[^{}]*\}", "", clean)
+        if re.search(r"(?<!\\)_", prose) and not re.search(r"\\(label|ref|includegraphics|bibliography|graphicspath)|ccs|fig\d", clean):
             problems.append(f"line {number}: unescaped underscore")
         if re.search(r"[^\x00-\x7f]", clean):
             problems.append(f"line {number}: non-ASCII character")

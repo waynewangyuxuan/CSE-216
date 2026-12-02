@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw every paper figure from analysis results in one palette, as vector PDFs; run with analysis/.venv/bin/python."""
+"""Draw every paper figure from analysis results in one palette, as PDFs with vector labels; run with analysis/.venv/bin/python."""
 import csv
 import json
 import math
@@ -47,9 +47,9 @@ plt.rcParams.update({
 TEXTS = []
 
 
-def save(fig, name):
+def save(fig, name, **pdf_options):
     TEXTS.extend(t.get_text() for t in fig.findobj(Text) if t.get_text().strip())
-    fig.savefig(OUT / f"{name}.pdf", metadata={"CreationDate": None, "ModDate": None})
+    fig.savefig(OUT / f"{name}.pdf", metadata={"CreationDate": None, "ModDate": None}, **pdf_options)
     plt.close(fig)
 
 
@@ -162,28 +162,104 @@ def fig_anatomy():
 
 
 def fig_worked():
-    fig, ax = canvas(2.65)
-    label_x, first_x, second_x = 0.01, 1.16, 3.67
-    ax.text(first_x, 2.51, "A whole essay", fontsize=10, weight="bold", color=INK)
-    ax.text(second_x, 2.51, "One revised sentence", fontsize=10, weight="bold", color=INK)
-    rows = [
-        (2.24, "Request", "Make the existing AI essay\nready to copy.", "Draft an essay from the\nassigned perspective."),
-        (1.75, "Editor record", "Pasted the full AI response into\nan empty editor (4,681 characters).", "Kept one AI sentence, changed its\nending, and wrote a paragraph."),
-        (1.25, "Coding basis", "AI supplied the substance. Whole\npaste, with no visible check.", "AI supplied text. The writer selected\na passage and changed its meaning."),
-        (0.39, "Still unknown", "The writer may have evaluated\nthe essay before pasting.", "The AI may have shaped the ideas\nin the writer's own prose."),
+    fig, ax = canvas(2.89)
+    art = plt.imread(OUT / "assets" / "worked_manuscripts.png")
+    art_height = WIDTH * art.shape[0] / art.shape[1]
+    ax.imshow(art, extent=[0, WIDTH, 0.56, 0.56 + art_height], aspect="auto")
+    for x, title, finding, category in [
+        (1.48, "The writer pasted the whole essay", "Surrender-leaning · strong evidence", "SLb"),
+        (4.55, "The writer kept and revised one sentence", "Offloading · moderate evidence", "OFF"),
+    ]:
+        ax.text(x, 0.39, title, ha="center", va="center", fontsize=8.5, weight="bold", color=INK)
+        ax.text(x, 0.15, finding, ha="center", va="center", fontsize=8.0, color=COL[category])
+    save(fig, "worked", dpi=320)
+
+
+def fig_coverage():
+    source = FP / "analysis" / "results" / "v12_final" / "window_categories.csv"
+    with source.open() as f:
+        records = list(csv.DictReader(f))
+    fig, ax = canvas(1.53)
+    ax.text(0.04, 1.35, "What the record contains", fontsize=9, weight="bold", color=INK)
+    ax.text(2.68, 1.35, "Share assigned a category", fontsize=9, weight="bold", color=INK)
+    groups = [("C0", "Request and AI response only"),
+              ("C1", "A later chat turn is visible"),
+              ("C2", "An editor or paste action is visible")]
+    for (code, label), y in zip(groups, (0.99, 0.60, 0.21)):
+        rows = [r for r in records if r["coverage"] == code]
+        count = sum(r["category"] != "INDETERMINATE" for r in rows)
+        share = count / len(rows)
+        ax.text(0.04, y, label, fontsize=8.1, va="center", color=INK)
+        ax.add_patch(Rectangle((2.68, y - 0.075), 1.94, 0.15, fc="#E5E8EB", ec="none"))
+        ax.add_patch(Rectangle((2.68, y - 0.075), 1.94 * share, 0.15, fc="#334D5C", ec="none"))
+        ax.text(4.76, y, f"{share:.1%}", weight="bold", color=INK, fontsize=8.4, va="center")
+        ax.text(5.96, y, f"{count}/{len(rows)}", fontsize=8.1, color=INK2, ha="right", va="center")
+    save(fig, "trace_coverage")
+
+
+def fig_essay_groups():
+    source = FP / "analysis" / "results" / "mining" / "outcome_sessions.csv"
+    with source.open() as f:
+        rows = list(csv.DictReader(f))
+    groups = [[r for r in rows if r["any_SLb"] == flag] for flag in ("False", "True")]
+    fig, axes = plt.subplots(1, 2, figsize=(WIDTH, 2.60))
+    specs = [("gpt_final", 100, "AI text in the finished essay", [0, 25, 50, 75, 100]),
+             ("ownership", 1, "Writer’s ownership rating", [1, 3, 5, 7])]
+    for ax, (field, scale, title, ticks) in zip(axes, specs):
+        ax.set_axisbelow(True)
+        ax.grid(axis="y", color="#E4E7E9", lw=0.55)
+        for x, group in enumerate(groups):
+            values = np.array([float(r[field]) * scale for r in group])
+            # One mark per distinct value. Repeated values share a circle with proportional area.
+            unique, counts = np.unique(values, return_counts=True)
+            ax.scatter(np.full(len(unique), x - 0.09), unique, s=9 * counts,
+                       facecolor=("#526978", "#BF590C")[x], alpha=0.64, edgecolor="white", linewidth=0.35)
+            median = np.median(values)
+            ax.plot([x + 0.03, x + 0.17], [median] * 2, color=INK, lw=1.8)
+            label = f"{median:.0f}%" if scale == 100 else f"{median:.2f}".rstrip("0").rstrip(".")
+            ax.text(x + 0.20, median, label, fontsize=7.9, weight="bold", va="center", color=INK)
+        ax.set_title(title, fontsize=9.2, pad=7)
+        ax.set_xticks([0, 1], [f"None\n(n = {len(groups[0])})", f"At least one\n(n = {len(groups[1])})"])
+        ax.set_yticks(ticks, [f"{v}%" if scale == 100 else str(v) for v in ticks])
+        pad = (ticks[-1] - ticks[0]) * 0.075
+        ax.set_ylim(ticks[0] - pad, ticks[-1] + pad)
+        ax.set_xlim(-0.35, 1.56)
+        ax.spines["left"].set_visible(False)
+        ax.tick_params(length=0, pad=4)
+    fig.subplots_adjust(left=0.065, right=0.99, bottom=0.30, top=0.85, wspace=0.30)
+    fig.text(0.53, 0.035, "Behavior-based surrender-leaning windows in the session", ha="center", fontsize=8, color=INK)
+    save(fig, "essay_groups")
+
+
+def fig_sensitivity():
+    source = FP / "analysis" / "results" / "sensitivity.json"
+    variants = json.loads(source.read_text())["variants"]
+    keys = [
+        ("Final labels", "Base (final labels, frozen v1.2)"),
+        ("Opus labels only", "Coder A's labels only (Opus)"),
+        ("Sonnet labels only", "Coder B's labels only (Sonnet)"),
+        ("Set request-only cases aside", "R16 treated as INDETERMINATE (no request-type-only surrender)"),
+        ("Set all weak cases aside", "All weak categories treated as INDETERMINATE"),
     ]
-    for y, label, first, second in rows:
-        ax.plot([0, 5.99], [y + 0.12] * 2, lw=0.55, color=RULE)
-        ax.text(label_x, y, label, fontsize=7.7, color=INK2, va="top", weight="bold")
-        for x, txt in [(first_x, first), (second_x, second)]:
-            ax.text(x, y, txt, fontsize=8.0, color=INK, va="top", linespacing=1.16)
-    ax.plot([0, 5.99], [0.89] * 2, lw=0.55, color=RULE)
-    ax.text(label_x, 0.73, "Interpretation", fontsize=7.7, color=INK2, va="center", weight="bold")
-    for x, label, category in [(first_x, "Surrender-leaning (strong)", "SLb"),
-                               (second_x, "Offloading (moderate)", "OFF")]:
-        ax.plot([x + 0.02] * 2, [0.61, 0.85], color=COL[category], lw=2.8)
-        ax.text(x + 0.11, 0.73, label, color=INK, fontsize=8.0, weight="bold", va="center")
-    save(fig, "worked")
+    fig, ax = plt.subplots(figsize=(WIDTH, 2.30))
+    ax.set_axisbelow(True)
+    ax.grid(axis="x", color="#E0E3E5", lw=0.55)
+    positions = [4, 3, 2, 0.6, -0.4]
+    for (label, key), y in zip(keys, positions):
+        variant = variants[key]
+        share = 100 * variant["sl_windows"] / variant["windows"]
+        ax.barh(y, share, height=0.42, color=COL["SLb"], zorder=2)
+        ax.text(share + 0.8, y, f"{share:.1f}%  ({variant['sl_windows']})", fontsize=8, va="center", color=INK)
+    ax.set_yticks(positions, [label for label, key in keys])
+    ax.set_xticks([0, 10, 20, 30, 40], ["0%", "10%", "20%", "30%", "40%"])
+    ax.set_xlim(0, 49)
+    ax.set_ylim(-1.05, 4.65)
+    ax.set_xlabel("Share of windows classified as surrender-leaning", labelpad=5)
+    ax.axhline(1.31, color="#D0D4D6", lw=0.65)
+    ax.spines["left"].set_visible(False)
+    ax.tick_params(length=0)
+    fig.subplots_adjust(left=0.32, right=0.99, bottom=0.23, top=0.98)
+    save(fig, "rule_sensitivity")
 
 
 def fig_concept():
@@ -497,6 +573,9 @@ def main():
     fig_flow()
     fig_anatomy()
     fig_worked()
+    fig_coverage()
+    fig_essay_groups()
+    fig_sensitivity()
     fig_concept()
     fig_categories(S)
     fig_archetypes(S)

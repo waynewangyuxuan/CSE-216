@@ -62,7 +62,14 @@ This paper builds that link for formal long-form writing. It analyzes existing l
   \item[RQ3 (Signals).] What observable features of human-AI writing interactions could indicate substitution and serve as a basis for in-situ feedback?
 \end{description}
 
-Pasting occurred both when writers reworked their own ideas and when they adopted an AI draft. In the essay logs, the source of the passage and what the writer did next helped separate those uses. I also examined whether two events visible to an editor, a request on a nearly empty page and a large paste followed by little typing, could identify moments worth asking a writer about.
+Pasting occurred both when writers reworked their own ideas and when they adopted an AI draft. In the essay logs, the source of the passage and what the writer did next helped separate those uses (Figure~\ref{fig:worked}). I also examined whether two events visible to an editor, a request on a nearly empty page and a large paste followed by little typing, could identify moments worth asking a writer about.
+
+\begin{figure}[tbp]
+\includegraphics[width=\linewidth]{worked.pdf}
+\caption{Two ways that AI text entered a NIRVANA essay. On the left, the writer pasted the entire response (4,681 characters) into an empty editor. On the right, the writer changed the claim in one AI sentence and wrote the surrounding paragraph. Purple paper represents AI-supplied prose. The illustration reconstructs the recorded actions. Section~\ref{sec:rules} explains the classifications.}
+\Description{Two illustrated manuscripts. One carries a single intact block of AI prose, classified as strong surrender-leaning evidence. The other carries one small strip of AI prose with a revised ending among the writer's own lines, classified as moderate offloading evidence.}
+\label{fig:worked}
+\end{figure}
 
 \paragraph{Contributions.} This paper makes three contributions to HCI research on AI-assisted writing: (1) a framework that links observable behavior to likely offloading or surrender through the literature, as a five-question codebook and a frozen, source-cited rule table (Appendix~\ref{app:codebook}); (2) session-level findings on where the boundary falls, from joining the codes to timing, typing and essay outcomes; and (3) log-only signals for in-situ feedback, each paired with a proposed intervention, not built or tested.
 
@@ -90,7 +97,15 @@ This is a secondary analysis of existing logs that combines qualitative coding, 
 \emph{NIRVANA} \cite{jelson2026nirvana} records 77 university students writing an analytical essay with ChatGPT in about 30 minutes, including keystrokes, full conversations and all text copied from ChatGPT. Six never asked ChatGPT anything, so the 347 request windows come from 71 students. Its participant sheet gives two outside outcomes for each essay: GPT Final \% (the share of the essay that came from the AI) and Perceived Ownership (1--7). I did not run the NIRVANA study and reused its released data. Its original authors report that they recruited United States college students through university mailing lists and Prolific and entered each participant in a raffle for a \$10 gift card, with odds of 1 in 5 and no link to essay quality. Their preprint does not describe a consent or ethics review procedure.
 % src: data/REPORT.md; data/raw/nirvana (sheet columns only); analysis/derived/outcome_nirvana.csv
 
-\emph{WildChat} \cite{zhao2024} comes from users of a free ChatGPT service who opted in to anonymous collection. That is the only consent and compensation information I report for it. It has no editor, no verified identity and no record of what happened to the text afterward. An LLM screened conversations for formal long-form writing under a definition committed before any record was labeled. The coded sample comes only from a random sample of 1,200 of the 139,736 eligible conversations (837,989 before filtering), one conversation per IP cluster: 35 whole conversations with 151 windows, plus 30 earlier windows that stay out of every session measure. The supplementary details file shows the full funnel. In all, 528 windows were coded, and 106 whole sessions were analyzed. Dataset text stays out of the public record, and narratives in this paper are paraphrases.
+\emph{WildChat} \cite{zhao2024} comes from users of a free ChatGPT service who opted in to anonymous collection. That is the only consent and compensation information I report for it. It has no editor, no verified identity and no record of what happened to the text afterward. An LLM screened conversations for formal long-form writing under a definition committed before any record was labeled. The coded sample comes only from a random sample of 1,200 of the 139,736 eligible conversations (837,989 before filtering), one conversation per IP cluster: 35 whole conversations with 151 windows, plus 30 earlier windows that stay out of every session measure. The supplementary details file shows the full funnel. In all, 528 windows were coded, and 106 whole sessions were analyzed. Figure~\ref{fig:tracecoverage} shows how often the rules could assign a category under each level of observational coverage. Dataset text stays out of the public record, and narratives in this paper are paraphrases.
+
+\begin{figure}[htbp]
+\includegraphics[width=\linewidth]{trace_coverage.pdf}
+\caption{What the logs let the rules classify. Each bar covers one group of interactions. The dark segment shows the share assigned a category, and the light segment shows the share left indeterminate. The three groups partition all 528 coded windows.}
+\Description{With only a request and response, the rules classified 6 of 44 windows (13.6 percent). With a later chat turn, they classified 219 of 280 (78.2 percent). With an editor or paste action, they classified 191 of 204 (93.6 percent).}
+\label{fig:tracecoverage}
+\end{figure}
+% src: analysis/results/v12_final/window_categories.csv; analysis/results/out_of_sample.md, section 4
 
 \subsection{Codebook and coding}
 
@@ -98,7 +113,7 @@ Consider two writers revising an introduction. One gives the AI a claim and asks
 
 I developed the five questions in Table~\ref{tab:codingquestions} from the proposal and first milestone. Writing-process models helped identify the operation under way \cite{flower1981,wan2024}. Studies of who directs a request and which writing tasks are delegated motivated a separate question about what the writer asked the AI to contribute \cite{poquet2026,chen2026}. Research on conversational follow-ups and editor traces provided ways to observe what happened to a suggestion \cite{mysore2025,jelson2026nirvana,welzel2026}. I kept the source of an idea, the evidence for checking it, and its eventual use separate: a writer can check a suggestion and still paste it verbatim.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \caption{Five coding questions and their links to the research questions on the support--substitution boundary (RQ1), writer awareness (RQ2), and feedback signals (RQ3).}
 \label{tab:codingquestions}
 \small
@@ -143,12 +158,6 @@ Two distinctions follow. First, delegating wording can reduce effort while leavi
 
 I implemented these choices as ordered rules (v1.2). The first matching rule assigns one category per window. For instance, a reasoned challenge or comparison with a source takes precedence over a later paste. Each substantive rule records an alternative explanation and grades how directly the trace supports the interpretation. A strong match describes the evidence visible in the log, even when the writer's private deliberation remains unknown. The rules were checked against 100 calibration windows and frozen before the remaining analysis. A script verifies the saved rules before each run. Of the 428 windows outside calibration, 336 (78.5\%) received a category other than indeterminate. Figure~\ref{fig:concept} summarizes the patterns across sessions.
 
-\begin{figure}[tbp]
-\includegraphics[width=\linewidth]{worked.pdf}
-\caption{Why a paste can support different readings. Two NIRVANA interactions are paraphrased from the editor and chat records. The cases match rules R09 (whole essay) and R08 (one revised sentence) in Appendix~\ref{app:codebook}.}
-\Description{Two examples compare requests, editor actions, and rule-based interpretations. A writer requests a copy-ready essay and pastes it whole; the rule assigns strong surrender-leaning evidence, with silent evaluation still possible. A writer requests an essay but keeps and revises one sentence and writes a paragraph; the rule assigns moderate offloading evidence, with possible influence on the argument.}
-\label{fig:worked}
-\end{figure}
 % src: report/narratives.md s4, s5; inference/CSE216_Writing_Codebook_v1.2.md s9.3
 
 \begin{figure}[tbp]
@@ -207,8 +216,16 @@ Pasting is on both sides. In NIRVANA, writers paste in 65.5\% of offloading wind
 \end{figure}
 % src: analysis/results/mining.md s5 "windows with any paste", s7 signature table
 
-The finished essays show the same line. Across the 71 NIRVANA sessions, the share of behavior-based surrender windows tracks the share of AI text in the essay ($\rho = 0.60$, $p < 0.001$) and lower felt ownership ($\rho = -0.55$, $p < 0.001$). Request-only surrender tracks the AI share only weakly ($\rho = 0.19$, $p = 0.12$). Sessions with any behavior-based surrender window end with a median essay 81\% AI, and sessions without one end at 0\% (34 against 37 sessions). Pooled across datasets, requests that are not for generated prose are rarely surrender-leaning at any stage (7.1\% when planning, 9.8\% when reviewing), so substitution sits with requests for generated prose and what happens to them.
+The finished essays show the same line. Across the 71 NIRVANA sessions, the share of behavior-based surrender windows tracks the share of AI text in the essay ($\rho = 0.60$, $p < 0.001$) and lower felt ownership ($\rho = -0.55$, $p < 0.001$). Request-only surrender tracks the AI share only weakly ($\rho = 0.19$, $p = 0.12$). Sessions with any behavior-based surrender window end with a median essay 81\% AI, and sessions without one end at 0\% (34 and 37 sessions, respectively; Figure~\ref{fig:essaygroups}). Pooled across datasets, requests that are not for generated prose are rarely surrender-leaning at any stage (7.1\% when planning, 9.8\% when reviewing), so substitution sits with requests for generated prose and what happens to them.
 % src: analysis/results/mining.md s4, s8, s10
+
+\begin{figure}[tbp]
+\includegraphics[width=\linewidth]{essay_groups.pdf}
+\caption{Did the session contain any behavior-based surrender-leaning window? The same 71 NIRVANA essays appear in both panels, grouped by the answer. Each circle marks an observed outcome, with area proportional to the number of sessions at that value. Short black lines mark group medians.}
+\Description{In 37 sessions without a behavior-based surrender-leaning window, median AI text in the essay was zero percent and median reported ownership was 6 on a 7-point scale. In 34 sessions with at least one such window, the medians were 81 percent and 4.88. Individual outcomes overlap.}
+\label{fig:essaygroups}
+\end{figure}
+% src: analysis/results/mining/outcome_sessions.csv
 
 \subsection{Sessions that start with a draft show more writer-directed use}
 
@@ -262,7 +279,15 @@ I evaluated four candidate signals using NIRVANA's keystroke logs (Figure~\ref{f
 
 \paragraph{Categories are inferences, and some links are built in.} A category says which pattern in the sources a window's behavior resembles. It does not measure thinking, and a writer may have evaluated AI text silently before pasting it. AI correctness is not coded. The categories in Figure~\ref{fig:after} restate the rules, and ``typed after'' partly restates how \code{D3} and \code{D4} are defined. The stage result is close to definitional, since drafting windows are generation requests. GPT Final \% measures AI text surviving in the essay, so its link to pasting is expected. Trigger precision and recall are partly built in, since pastes and an empty editor feed the codes they are scored against. They show that the events match the labels, not that they find surrender independently. Dwell and felt ownership are not built in, though dwell adds no signal beyond typing.
 
-\paragraph{Evidence is uneven and correlational.} The timing, trigger, and paste results rely on NIRVANA alone. In WildChat, surrender-leaning mostly means that someone asked for text, so cross-dataset contrasts mix behavior with what each log can see, and the gap in returning to support is a dataset difference, not an editor effect. The own-work and ownership links hold across sessions more than within them, so ``predicts'' means across sessions, and none of these results is causal. Tests are not corrected for multiple comparisons, so the theses rest on the large effects.
+\paragraph{Evidence is uneven and correlational.} The timing, trigger, and paste results rely on NIRVANA alone. In WildChat, surrender-leaning mostly means that someone asked for text, so cross-dataset contrasts mix behavior with what each log can see, and the gap in returning to support is a dataset difference, not an editor effect. Figure~\ref{fig:rulesensitivity} shows how much the overall prevalence depends on counting request-only evidence. The own-work and ownership links hold across sessions more than within them, so ``predicts'' means across sessions, and none of these results is causal. Tests are not corrected for multiple comparisons, so the theses rest on the large effects.
+
+\begin{figure}[tbp]
+\includegraphics[width=\linewidth]{rule_sensitivity.pdf}
+\caption{How often an interaction was classified as surrender-leaning under five readings of the same 498 windows in complete sessions. The first three rows vary whose behavior labels enter the rules. The last two use the final labels and reclassify the indicated cases as indeterminate. Counts appear in parentheses.}
+\Description{With final labels, 167 of 498 windows are surrender-leaning (33.5 percent). With Opus labels alone the share is 35.5 percent (177), and with Sonnet alone it is 33.5 percent (167). Setting request-only cases aside reduces the share to 14.3 percent (71). Setting all weak cases aside gives 14.1 percent (70).}
+\label{fig:rulesensitivity}
+\end{figure}
+% src: analysis/results/sensitivity.json
 
 \paragraph{Sample and procedure.} NIRVANA is one timed essay by university students. WildChat conversations are English, from anonymous users of a free service. The sample is small and clustered: the 21 long working sessions hold 218 of the 498 windows, and archetype structure is modest (best silhouette 0.25). Nothing here speaks to habits over weeks, skill change or research writing specifically, and demographics are not analyzed. Final labels for later windows were already in git when the rule table was last frozen, and the record that no agent read them rests on agents' briefs and on mapping late changes to critic findings. Agreement on \code{verification} for editor windows is weak (0.48). The supplementary details file lists further procedural limits.
 
@@ -561,7 +586,7 @@ Codebook & Revised the coding manual and inference rules through model pilots & 
 Coding & Opus and Sonnet coded windows, Opus adjudicated disagreements, and Fable labeled a reserved set & Model agreement, transcript audits, and my separate review of 30 cases \\
 Analysis & Implemented my analysis framework in scripts, ran them, compiled results, and drafted figures and result summaries & Byte-identical reruns and skeptic agents \\
 Writing & Claude organized my voice notes into a first draft and helped turn the narrative into prose & I set the argument and directed revisions to the narrative and its claims \\
-Figures & Redrew the figures in one palette, replaced six tables with figures and added explanatory diagrams, using Opus 5.5 & Scripted rerun, palette and text-overlap checks, a fresh figure critic and its recheck; the recheck's minor corrections were applied afterward and not rechecked \\
+Figures & Opus 5.5 drafted the initial figures. Codex plotted additional comparisons from the saved data and used OpenAI ImageGen to illustrate the two manuscripts in Figure~\ref{fig:worked} & Case descriptions come from the logs. Counts and medians in the new charts were checked against the saved analysis files \\
 Editing & GPT and Codex compared the draft with the instructor's requirements, including section structure and page guidance & I directed the revision and decided which changes to incorporate \\
 Disclosure & Codex revised the wording of the AI Use Statement & Compared the revision with the prior disclosure and project records \\
 Condensing & Claude helped shorten the body and move detailed procedures and figures to the supplementary methods & Scripts and a separate model review compared the reported numbers across drafts \\
