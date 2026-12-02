@@ -10,6 +10,7 @@ LIT = PAPER.parent / "lit"
 # key: (paper_id, entry type, venue, overrides). Venues, years and DOIs of published versions come from
 # the reference list in lit/related_work.md, which took them from Crossref.
 REFS = {
+    "le2025scholawrite": ("C0510", "misc", "arXiv:2502.02904", {"year": "2025", "doi": "10.48550/arXiv.2502.02904"}),
     "alam2026": ("S01", "misc", "arXiv:2609.13155", {}),
     "bastani2025": ("C0327", "article", "Proceedings of the National Academy of Sciences", {"volume": "122", "number": "26", "articleno": "e2422633122", "doi": "10.1073/pnas.2422633122"}),
     "bhat2026": ("C0490", "inproceedings", "Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems", {"pages": "1--21", "publisher": "Association for Computing Machinery", "address": "New York, NY, USA", "doi": "10.1145/3772318.3791529"}),
@@ -56,6 +57,7 @@ METHOD_REFS = {
 }
 
 NOTES = {
+    "le2025scholawrite": "writing-intention vocabulary; cites the arXiv preprint used to construct the manual",
     "alam2026": "records conflict: lit/papers.csv says relevant sections, inference/sources.tsv says abstract only; the paper uses only what the abstract states",
     "bastani2025": "PMC abstract and introduction read at the literature stage (lit/citation_check.csv); PMC later blocked by reCAPTCHA, so the working-paper version on a third-party host was read for the rules (abstract, pp. 11, 13-15; cited pp. 2, 14, 15, per inference/sources.tsv); PNAS version of record not read in full",
     "contractor2026": "also pp. 22-23, 68, 77, per inference/sources.tsv",

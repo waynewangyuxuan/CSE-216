@@ -17,6 +17,7 @@ joshi2025	C0649	Writing with AI Lowers Psychological Ownership, but Longer Promp
 kim2025arcp	A027	From algorithm aversion to AI dependence: Deskilling, upskilling, and emerging addictions in the GenAI age	doi:10.1002/arcp.70008	title and abstract at screening only	
 kim2026fallacy	C0577	The LLM Fallacy: Misattribution in AI-Assisted Cognitive Workflows	arXiv:2604.14807	title and abstract at screening only	
 kosmyna2025	C0653	Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task	doi:10.48550/arxiv.2506.08872	abstract only (PDF fetched, not read)	
+le2025scholawrite	C0510	ScholaWrite: A Dataset of End-to-End Scholarly Writing Process	arXiv:2502.02904	relevant sections of full text	writing-intention vocabulary; cites the arXiv preprint used to construct the manual
 lee2025	C0568	The Impact of Generative AI on Critical Thinking: Self-Reported Reductions in Cognitive Effort and Confidence Effects From a Survey of Knowledge Workers	doi:10.1145/3706598.3713778	relevant sections of full text	
 maier2026	C0169	Designing Against Deskilling: Metacognitive Feedback Reduces Cognitive Offloading to LLM Assistants	arXiv:2609.20143	relevant sections of full text	
 mysore2025	C0486	Prototypical Human-AI Collaboration Behaviors from LLM-Assisted Writing in the Wild	doi:10.18653/v1/2025.emnlp-main.852	abstract, introduction, data section	
