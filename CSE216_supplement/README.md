@@ -32,4 +32,4 @@ Original NIRVANA and WildChat messages are not included. The same is true of cod
 
 ## AI chat logs
 
-`ai_chat_logs/` holds one log for each use named in the paper's AI Use Statement. The Claude export is available and not yet placed here. The ChatGPT figure transcript and the ImageGen prompt are in `ai_chat_logs/openai/`. Conversations that produced the other charts and tables were not recovered after the machine was rebuilt; the plotting scripts remain under `Final_Project/`. The Cursor review is in `ai_chat_logs/cursor/00_review.pdf`.
+`ai_chat_logs/` holds the logs that were recovered. Claude Code is in `ai_chat_logs/claude/`, one PDF per day. The ChatGPT figure transcript and the ImageGen prompt are in `ai_chat_logs/openai/`. The Cursor review is in `ai_chat_logs/cursor/00_review.pdf`. Conversations that produced the other charts and tables were not recovered after the machine was rebuilt; the plotting scripts remain under `Final_Project/`.
