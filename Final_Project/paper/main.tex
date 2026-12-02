@@ -2,7 +2,7 @@
 % Single-column ACM CHI format: acmart with the manuscript option.
 % Compile with: sh build.sh (uses the ACM class in template/). Check with: python3 scripts/check_build.py
 % Every number traces to the file named in the nearest "% src:" comment. Paths are relative to Final_Project/.
-\documentclass[manuscript,screen]{acmart}
+\documentclass[manuscript,screen,nonacm]{acmart}
 \geometry{twoside=false}
 
 \usepackage{longtable}
@@ -66,8 +66,8 @@ Figure~\ref{fig:worked} follows a writing decision from the original request to 
 
 \begin{figure}[tbp]
 \includegraphics[width=\linewidth]{worked.pdf}
-\caption{From a request to a writing decision. Five questions describe the observable interaction, and fixed rules interpret those observations. The manuscripts illustrate two NIRVANA cases. Purple marks AI prose. Below, the 71 NIRVANA essay sessions link these patterns to the finished text and suggest an opportunity for feedback. The two editor events flagged 62 of 98 surrender-leaning windows. The proposed prompt has yet to be tested with writers.}
-\Description{A writer's request leads to an AI response and a subsequent action. In one NIRVANA case, the writer pastes a whole AI essay unchanged. In another, the writer selects one AI sentence, changes the claim and composes the surrounding paragraph. Fixed rules classify the cases as surrender-leaning and offloading, respectively. Across 71 essay sessions, median AI text in the essay is 81 percent with any behavior-based surrender-leaning window and zero without one. A request on a near-empty page or a large paste followed by little typing flags 63.3 percent of surrender-leaning windows. A feedback prompt is proposed. Awareness during writing remains unknown.}
+\caption{From a request to a writing decision. Top: two NIRVANA sessions, e41 and e24, as the length of the editor text over time. Lines join the editor length measured at each request and at the next one, so typing between requests is drawn as a straight rise; e41's jump is its single paste. Each dot is a request, colored by the category the fixed rules assigned to it. The panels share the vertical scale and differ in time scale. Bottom left: AI text in each of the 71 NIRVANA essays, grouped by whether the session had any behavior-based surrender-leaning request; circle area grows with the number of essays at a value, and the two sessions above are circled. Bottom right: of the 98 NIRVANA surrender-leaning requests, those flagged by either of two editor events. The proposed prompt has yet to be tested with writers.}
+\Description{Top left: in session e41 the editor stays empty through six requests coded surrender-leaning in about two minutes, then jumps to about 4,700 characters with one paste; the final essay is 100 percent AI text. Top right: in session e24 the editor grows steadily from about 100 to 2,400 characters over 26 minutes across one offloading and two augmenting requests; the final essay is 10 percent AI text. Bottom left: a dot plot of AI text in 71 essays; the median is 81 percent for the 34 sessions with any behavior-based surrender-leaning request and 0 percent for the 37 without. Bottom right: a bar showing 62 of 98 surrender-leaning requests flagged and 36 missed by a request on a near-empty page or a large paste followed by little typing, with a proposed prompt asking which sentence the writer would defend or change.}
 \label{fig:worked}
 \end{figure}
 
@@ -97,14 +97,25 @@ This is a secondary analysis of existing logs that combines qualitative coding, 
 \emph{NIRVANA} \cite{jelson2026nirvana} records 77 university students writing an analytical essay with ChatGPT in about 30 minutes, including keystrokes, full conversations and all text copied from ChatGPT. Six never asked ChatGPT anything, so the 347 request windows come from 71 students. Its participant sheet gives two outside outcomes for each essay: GPT Final \% (the share of the essay that came from the AI) and Perceived Ownership (1--7). I did not run the NIRVANA study and reused its released data. Its original authors report that they recruited United States college students through university mailing lists and Prolific and entered each participant in a raffle for a \$10 gift card, with odds of 1 in 5 and no link to essay quality. Their preprint does not describe a consent or ethics review procedure.
 % src: data/REPORT.md; data/raw/nirvana (sheet columns only); analysis/derived/outcome_nirvana.csv
 
-\emph{WildChat} \cite{zhao2024} comes from users of a free ChatGPT service who opted in to anonymous collection. That is the only consent and compensation information I report for it. It has no editor, no verified identity and no record of what happened to the text afterward. An LLM screened conversations for formal long-form writing under a definition committed before any record was labeled. The coded sample comes only from a random sample of 1,200 of the 139,736 eligible conversations (837,989 before filtering), one conversation per IP cluster: 35 whole conversations with 151 windows, plus 30 earlier windows that stay out of every session measure. The supplementary details file shows the full funnel. In all, 528 windows were coded, and 106 whole sessions were analyzed. Figure~\ref{fig:tracecoverage} shows how often the rules could assign a category under each level of observational coverage. Dataset text stays out of the public record, and narratives in this paper are paraphrases.
+\emph{WildChat} \cite{zhao2024} comes from users of a free ChatGPT service who opted in to anonymous collection. That is the only consent and compensation information I report for it. It has no editor, no verified identity and no record of what happened to the text afterward. An LLM screened conversations for formal long-form writing under a definition committed before any record was labeled. The coded sample comes only from a random sample of 1,200 of the 139,736 eligible conversations (837,989 before filtering), one conversation per IP cluster: 35 whole conversations with 151 windows, plus 30 earlier windows that stay out of every session measure. The supplementary details file shows the full funnel. In all, 528 windows were coded, and 106 whole sessions were analyzed. Table~\ref{tab:tracecoverage} shows how often the rules could assign a category under each level of observational coverage. Dataset text stays out of the public record, and narratives in this paper are paraphrases.
 
-\begin{figure}[htbp]
-\includegraphics[width=\linewidth]{trace_coverage.pdf}
-\caption{What the logs let the rules classify. Each bar covers one group of interactions. The dark segment shows the share assigned a category, and the light segment shows the share left indeterminate. The three groups partition all 528 coded windows.}
-\Description{With only a request and response, the rules classified 6 of 44 windows (13.6 percent). With a later chat turn, they classified 219 of 280 (78.2 percent). With an editor or paste action, they classified 191 of 204 (93.6 percent).}
-\label{fig:tracecoverage}
-\end{figure}
+\begin{table}[htbp]
+\caption{What the logs let the rules classify. The three groups partition all 528 coded windows by what the record shows after the AI response. A window left unclassified is indeterminate.}
+\label{tab:tracecoverage}
+\small
+\newcommand{\sharebar}[1]{\textcolor[HTML]{334D5C}{\rule{#1\dimexpr 3cm\relax}{1.6ex}}\textcolor[HTML]{E5E8EB}{\rule{\dimexpr 3cm-#1\dimexpr 3cm\relax}{1.6ex}}}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+\textbf{What the record shows} & \textbf{Windows} & \textbf{Classified} & \textbf{Share classified} \\
+\midrule
+Request and AI response only & 44 & 6 & \sharebar{0.136}\enspace 13.6\% \\
+A later chat turn & 280 & 219 & \sharebar{0.782}\enspace 78.2\% \\
+An editor or paste action & 204 & 191 & \sharebar{0.936}\enspace 93.6\% \\
+\midrule
+All windows & 528 & 416 & \sharebar{0.788}\enspace 78.8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
 % src: analysis/results/v12_final/window_categories.csv; analysis/results/out_of_sample.md, section 4
 
 \subsection{Codebook and coding}

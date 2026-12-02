@@ -10,7 +10,9 @@ import matplotlib
 
 matplotlib.use("pdf")
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Patch, Rectangle
+from matplotlib.patheffects import withStroke
 from matplotlib.text import Text
 import numpy as np
 
@@ -37,8 +39,10 @@ ON_DARK = {"SLb", "OFF", "NEU"}
 INK, INK2, RULE = "#222222", "#555555", "#BBBBBB"
 SCRIPT_FILL, AI_FILL = "#EEEEEE", "#FFFFFF"
 
+for path in sorted((OUT / "assets/fonts").glob("*.otf")):
+    font_manager.fontManager.addfont(str(path))
 plt.rcParams.update({
-    "font.family": ["Arial", "DejaVu Sans"], "font.size": 8, "pdf.fonttype": 42, "axes.edgecolor": RULE,
+    "font.family": ["Linux Biolinum O"], "font.size": 8, "pdf.fonttype": 42, "axes.edgecolor": RULE,
     "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2, "axes.spines.top": False,
     "axes.spines.right": False, "hatch.linewidth": 0.6, "hatch.color": "#B65A1E", "axes.titlesize": 8,
     "xtick.labelsize": 7.5, "ytick.labelsize": 7.5, "axes.labelsize": 7.5, "axes.titleweight": "bold",
@@ -125,7 +129,6 @@ def fig_flow():
     ax.text(1.58, legend_y + 0.085, "script or screen", va="center", fontsize=7, color=INK2)
     ax.add_patch(Rectangle((2.52, legend_y + 0.02), 0.22, 0.13, fc="white", ec=INK2, lw=0.8, ls="--"))
     ax.text(2.78, legend_y + 0.085, "AI agent", va="center", fontsize=7, color=INK2)
-    ax.text(5.9, legend_y + 0.085, "No human coded any window.", va="center", ha="right", fontsize=7.5, weight="bold", color=INK)
     save(fig, "flow")
 
 
@@ -161,104 +164,107 @@ def fig_anatomy():
     save(fig, "anatomy")
 
 
+CASES = {"e41": "SLb", "e24": "OFF"}
+CATEGORY_TOKEN = {"SURRENDER_LEANING": "SLb", "OFFLOADING": "OFF", "AUGMENTING": "AUG", "NEUTRAL_MECHANICAL": "NEU", "INDETERMINATE": "IND"}
+
+
+def editor_trace(windows, total):
+    points = []
+    for k, w in enumerate(windows):
+        end = float(windows[k + 1]["request_s"]) if k + 1 < len(windows) else total
+        before, after = float(w["editor_chars_before"]), float(w["editor_chars_after"])
+        points.append((float(w["request_s"]), before))
+        if float(w["pasted_chars"]) > 1000 and w["first_edit_s"]:
+            jump = float(w["response_s"]) + float(w["first_edit_s"])
+            points += [(jump, before), (jump, after)]
+        points.append((end, after))
+    return np.array(points)
+
+
 def fig_worked():
-    results = json.loads((FP / "analysis/results/mining.json").read_text())
-    groups = results["outcome"]["by_any_SLb"]
-    signal = results["robustness"]["two_triggers_combined"]
-    art = plt.imread(OUT / "assets/worked_manuscripts.png")
-    fig, ax = canvas(5.5)
-    ax.set_ylim(-0.28, 5.22)
-    navy, grey = "#233444", "#4F606D"
-    hairline, pale = "#BAC6CE", "#EDF2F4"
+    derived, results = FP / "analysis/derived", FP / "analysis/results"
+    read = lambda path: list(csv.DictReader(path.open()))
+    timing = read(derived / "timing_nirvana.csv")
+    totals = {r["session_id"]: float(r["Total Time"]) for r in read(derived / "outcome_nirvana.csv")}
+    categories = {r["window_id"]: CATEGORY_TOKEN[r["category"]] for r in read(results / "v12_final/window_categories.csv")}
+    surrender = sum(r["dataset"] == "NIRVANA" and r["category"] == "SURRENDER_LEANING" for r in read(results / "v12_final/window_categories.csv"))
+    flagged = round(json.loads((results / "mining.json").read_text())["robustness"]["two_triggers_combined"]["SL_caught"] * surrender)
+    sessions = read(results / "mining/outcome_sessions.csv")
+    share = {r["session_id"]: float(r["gpt_final"]) for r in sessions}
 
-    def label(x, y, text, size=8.1, color=navy, bold=False, align="left"):
-        return ax.text(x, y, text, fontsize=size, color=color, ha=align, va="center",
-                       linespacing=1.24, weight="bold" if bold else "normal")
+    fig = plt.figure(figsize=(WIDTH, 4.1))
+    grid = fig.add_gridspec(2, 2, height_ratios=[1.25, 1], hspace=0.62, wspace=0.28, left=0.085, right=0.975, top=0.9, bottom=0.1)
+    notes = {
+        "e41": ("Six requests, no writing\nof their own, then one\npaste of the whole essay", (0.12, 4300)),
+        "e24": ("Copies one AI sentence,\nrewrites its claim, then types\nthe rest between questions", (0.6, 5300)),
+    }
+    titles = {"e41": "A writer who asks for a copy-ready essay", "e24": "A writer who asks for a draft, then writes"}
+    for col, sid in enumerate(CASES):
+        ax = fig.add_subplot(grid[0, col])
+        windows = sorted((w for w in timing if w["session_id"] == sid), key=lambda w: int(w["turn_order"]))
+        trace = editor_trace(windows, totals[sid])
+        color = COL[CASES[sid]]
+        ax.plot(trace[:, 0] / 60, trace[:, 1], color=color, lw=1.6, solid_joinstyle="round")
+        for w in windows:
+            x = float(w["request_s"]) / 60
+            tok = categories[w["window_id"]]
+            ax.plot([x], [float(w["editor_chars_before"])], marker="o", ms=4.2, mec=INK2 if tok == "IND" else "white", mew=0.6,
+                    color=COL[tok], zorder=3, clip_on=False)
+        ax.text(totals[sid] / 60, trace[-1, 1] + 250, f"{share[sid]:.0%} AI text\nin the final essay", ha="right", va="bottom",
+                fontsize=7.4, color=color, linespacing=1.1)
+        text, at = notes[sid]
+        ax.text(*at, text, fontsize=7.4, color=INK, va="top", linespacing=1.15, style="italic")
+        ax.set_title(titles[sid], loc="left", fontsize=8.6, pad=6, weight="bold", color=INK)
+        ax.set_xlim(0, totals[sid] / 60 * 1.02)
+        ax.set_ylim(0, 5600)
+        ax.set_yticks([0, 2500, 5000], ["0", "2,500", "5,000"] if col == 0 else [])
+        ax.set_xlabel("minutes into the session", fontsize=7.4, labelpad=2)
+        ax.tick_params(length=2, pad=2)
+        if col == 0:
+            ax.set_ylabel("characters in the editor", fontsize=7.4, labelpad=3)
+    fig.text(0.085, 0.968, "Dots are requests, by category:", fontsize=7.2, color=INK2, va="center")
+    for x, tok in ((0.34, "SLb"), (0.53, "OFF"), (0.65, "AUG"), (0.775, "IND")):
+        fig.text(x, 0.968, "●", fontsize=8, color=COL[tok], va="center", path_effects=[withStroke(linewidth=0.6, foreground=INK2)] if tok == "IND" else None)
+        fig.text(x + 0.018, 0.968, LABEL[tok].split(",")[0].lower(), fontsize=7.2, color=INK2, va="center")
 
-    def rule(x0, x1, y):
-        ax.plot([x0, x1], [y, y], color=hairline, lw=0.75, zorder=1)
+    strip = fig.add_subplot(grid[1, 0])
+    for yi, flag, label, color in ((1, "True", "Sessions with a surrender-leaning request", COL["SLb"]), (0, "False", "Sessions without one", "#526978")):
+        group = [r for r in sessions if r["any_SLb"] == flag]
+        values = np.array([float(r["gpt_final"]) * 100 for r in group])
+        unique, counts = np.unique(np.round(values), return_counts=True)
+        strip.scatter(unique, np.full(len(unique), yi), s=7 * counts, facecolor=color, alpha=0.55, edgecolor="none")
+        median = np.median(values)
+        strip.plot([median] * 2, [yi - 0.25, yi + 0.25], color=INK, lw=1.4)
+        strip.text(median + (1.5 if median < 50 else 0), yi - 0.3, f"median {median:.0f}%", fontsize=7.2, color=INK, ha="left" if median < 50 else "center", va="top")
+        strip.text(-3, yi + 0.3, f"{label} ({len(values)})", fontsize=7.4, ha="left", va="bottom", color=INK)
+    for sid, yi, where, at in (("e41", 1, "left case", (100, 1.3)), ("e24", 0, "right case", (24, -0.45))):
+        x = share[sid] * 100
+        strip.scatter([x], [yi], s=60, facecolor="none", edgecolor=INK, lw=0.8)
+        strip.annotate(where, (x, yi), at, fontsize=6.8, color=INK2, style="italic", ha="right" if x > 50 else "left",
+                       va="bottom" if at[1] > yi else "center", arrowprops=dict(arrowstyle="-", color=INK2, lw=0.5, shrinkA=1, shrinkB=4))
+    strip.set_xlim(-3, 103)
+    strip.set_ylim(-0.75, 1.75)
+    strip.set_yticks([])
+    strip.set_xticks([0, 50, 100], ["0%", "50%", "100%"])
+    strip.spines["left"].set_visible(False)
+    strip.tick_params(length=2, pad=2)
+    strip.set_title("AI text in the final essay, all 71 sessions", loc="left", fontsize=8.6, pad=6, weight="bold", color=INK)
 
-    label(0.03, 5.02, "Who made the writing decision?", 15, bold=True)
-    label(0.04, 4.73, "528 interactions across NIRVANA (chat and editor) and WildChat (chat only)", 8.6)
-    stages = [
-        (0.04, 1.67, "Writer’s request", "What was delegated?"),
-        (2.04, 1.72, "AI’s response", "Who supplied the idea?"),
-        (4.10, 1.86, "Writer’s next action", "Was it checked or used?"),
-    ]
-    for x, width, title, subtitle in stages:
-        ax.add_patch(Rectangle((x, 4.02), width, 0.48, facecolor=pale, edgecolor="none"))
-        label(x + 0.10, 4.34, title, 9.0, bold=True)
-        label(x + 0.10, 4.13, subtitle, 7.6, grey)
-    for x0, x1 in ((1.74, 2.0), (3.79, 4.06)):
-        arrow(ax, (x0, 4.26), (x1, 4.26), color=grey, lw=0.95)
-
-    # The branch belongs to the next action. The examples are illustrative cases,
-    # so no arrow leads from an individual manuscript to the aggregate results.
-    ax.plot([5.0, 5.0, 1.45], [4.02, 3.80, 3.80], lw=0.85, color=grey)
-    for x in (1.45, 4.50):
-        arrow(ax, (x, 3.80), (x, 3.62), color=grey, lw=0.85)
-    rule_label = label(3.0, 3.80, "Five coding questions → fixed rules", 7.6, grey, align="center")
-    rule_label.set_bbox(dict(facecolor="white", edgecolor="none", pad=2.5))
-    label(1.48, 3.46, "Asked for a copy-ready essay", 10.0, bold=True, align="center")
-    label(4.5, 3.46, "Asked the AI to draft the essay", 10.0, bold=True, align="center")
-
-    middle = art.shape[1] // 2
-    for left, right, panel in ((0.07, 1.28, art[:, :middle]), (3.07, 4.28, art[:, middle:])):
-        h = (right - left) * panel.shape[0] / panel.shape[1]
-        ax.imshow(panel, extent=(left, right, 2.88 - h / 2, 2.88 + h / 2), aspect="auto")
-    label(1.32, 2.92, "The entire reply went into\nan empty editor, unchanged.", 8.0)
-    label(4.28, 2.92, "The writer kept one sentence,\nchanged its claim, and wrote\nthe surrounding paragraph.", 7.9)
-    for x, text, color in ((0.13, "Surrender-leaning", COL["SLb"]),
-                           (3.13, "Offloading", COL["OFF"])):
-        ax.plot([x, x + 0.23], [2.28, 2.28], color=color, lw=3)
-        label(x + 0.33, 2.28, text, 10.1, color=color, bold=True)
-
-    rule(0.04, 5.96, 2.06)
-    label(0.04, 1.82, "What the 71 NIRVANA essay sessions show", 11.4, bold=True)
-    ax.plot([3.00, 3.00], [0.45, 1.59], lw=0.7, color=hairline)
-    label(0.04, 1.51, "Median AI text in the final essay", 9.0, bold=True)
-    label(0.04, 1.28, "Behavior-based surrender-leaning windows", 7.5, grey)
-    labels = {True: "At least one window", False: "None"}
-    for y, group in zip((1.01, 0.76), sorted(groups, key=lambda g: not g["any_behavior_SL"])):
-        value = group["median_gpt_final"]
-        label(0.04, y, labels[group["any_behavior_SL"]], 7.7)
-        ax.add_patch(Rectangle((1.32, y - 0.06), 1.07, 0.12, color=pale, lw=0))
-        ax.add_patch(Rectangle((1.32, y - 0.06), 1.07 * value, 0.12, color=COL["SLb"], lw=0))
-        label(2.54, y, f"{value:.0%}", 8.2, bold=True)
-    label(0.04, 0.49, "Writers in the first group also felt less ownership.", 7.4)
-
-    label(3.15, 1.51, "When might an editor ask?", 9.0, bold=True)
-    label(3.15, 1.21, "A request on a nearly empty page or a large\npaste followed by little typing flagged", 7.9)
-    label(3.15, 0.87, f"{signal['SL_caught']:.1%}", 13.4, bold=True)
-    label(3.93, 0.86, "of surrender-leaning windows.", 7.6)
-    label(3.15, 0.49, "Proposed prompt after a large paste", 7.4, grey)
-    label(3.15, 0.29, "“Which sentence would you defend or change?”", 7.7)
-    ax.add_patch(Rectangle((0.04, -0.23), 5.92, 0.27, facecolor=pale, edgecolor="none"))
-    label(0.13, -0.095, "Still unknown", 7.8, bold=True)
-    label(1.07, -0.095, "Did writers notice the moment they handed over a decision?", 8.0)
-    save(fig, "worked", dpi=320)
-
-
-def fig_coverage():
-    source = FP / "analysis" / "results" / "v12_final" / "window_categories.csv"
-    with source.open() as f:
-        records = list(csv.DictReader(f))
-    fig, ax = canvas(1.53)
-    ax.text(0.04, 1.35, "What the record contains", fontsize=9, weight="bold", color=INK)
-    ax.text(2.68, 1.35, "Share assigned a category", fontsize=9, weight="bold", color=INK)
-    groups = [("C0", "Request and AI response only"),
-              ("C1", "A later chat turn is visible"),
-              ("C2", "An editor or paste action is visible")]
-    for (code, label), y in zip(groups, (0.99, 0.60, 0.21)):
-        rows = [r for r in records if r["coverage"] == code]
-        count = sum(r["category"] != "INDETERMINATE" for r in rows)
-        share = count / len(rows)
-        ax.text(0.04, y, label, fontsize=8.1, va="center", color=INK)
-        ax.add_patch(Rectangle((2.68, y - 0.075), 1.94, 0.15, fc="#E5E8EB", ec="none"))
-        ax.add_patch(Rectangle((2.68, y - 0.075), 1.94 * share, 0.15, fc="#334D5C", ec="none"))
-        ax.text(4.76, y, f"{share:.1%}", weight="bold", color=INK, fontsize=8.4, va="center")
-        ax.text(5.96, y, f"{count}/{len(rows)}", fontsize=8.1, color=INK2, ha="right", va="center")
-    save(fig, "trace_coverage")
+    flags = fig.add_subplot(grid[1, 1])
+    flags.barh(0, flagged, color=COL["SLb"], height=0.5)
+    flags.barh(0, surrender - flagged, left=flagged, color="#E3E3E3", height=0.5)
+    flags.text(flagged / 2, 0, f"{flagged} flagged", color="white", ha="center", va="center", fontsize=7.6, weight="bold")
+    flags.text(flagged + (surrender - flagged) / 2, 0, f"{surrender - flagged} missed", color=INK, ha="center", va="center", fontsize=7.6)
+    flags.text(0, -0.55, f"of {surrender} surrender-leaning requests, flagged by a request\non a near-empty page or a large paste with little typing", fontsize=7.4,
+               color=INK, va="top", linespacing=1.15)
+    flags.text(0, -1.25, "Proposed prompt, untested: “Which sentence\nwould you defend or change?”", fontsize=7.4,
+               color=INK2, va="top", linespacing=1.15, style="italic")
+    flags.set_xlim(0, surrender)
+    flags.set_ylim(-1.9, 0.6)
+    flags.axis("off")
+    flags.set_title("Where an editor could ask", loc="left", fontsize=8.6, pad=6,
+                    weight="bold", color=INK)
+    save(fig, "worked")
 
 
 def fig_essay_groups():
@@ -637,7 +643,6 @@ def main():
     fig_flow()
     fig_anatomy()
     fig_worked()
-    fig_coverage()
     fig_essay_groups()
     fig_sensitivity()
     fig_concept()

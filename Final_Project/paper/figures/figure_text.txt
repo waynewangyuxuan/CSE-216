@@ -29,7 +29,6 @@ typing, essay outcomes
 dataset authors
 script or screen
 AI agent
-No human coded any window.
 Editor and earlier
 turns before
 the request
@@ -57,52 +56,56 @@ Q5 uptake
 paste, type,
 iterate, leave
 Codes record behavior. Silent reading or thinking leaves no code.
-Who made the writing decision?
-528 interactions across NIRVANA (chat and editor) and WildChat (chat only)
-Writer’s request
-What was delegated?
-AI’s response
-Who supplied the idea?
-Writer’s next action
-Was it checked or used?
-Five coding questions → fixed rules
-Asked for a copy-ready essay
-Asked the AI to draft the essay
-The entire reply went into
-an empty editor, unchanged.
-The writer kept one sentence,
-changed its claim, and wrote
-the surrounding paragraph.
-Surrender-leaning
-Offloading
-What the 71 NIRVANA essay sessions show
-Median AI text in the final essay
-Behavior-based surrender-leaning windows
-At least one window
-81%
-None
+100% AI text
+in the final essay
+Six requests, no writing
+of their own, then one
+paste of the whole essay
+minutes into the session
+characters in the editor
+0
+0
+2,500
+2,500
+5,000
+5,000
+A writer who asks for a copy-ready essay
+10% AI text
+in the final essay
+Copies one AI sentence,
+rewrites its claim, then types
+the rest between questions
+minutes into the session
+A writer who asks for a draft, then writes
+median 81%
+Sessions with a surrender-leaning request (34)
+median 0%
+Sessions without one (37)
+left case
+right case
 0%
-Writers in the first group also felt less ownership.
-When might an editor ask?
-A request on a nearly empty page or a large
-paste followed by little typing flagged
-63.3%
-of surrender-leaning windows.
-Proposed prompt after a large paste
-“Which sentence would you defend or change?”
-Still unknown
-Did writers notice the moment they handed over a decision?
-What the record contains
-Share assigned a category
-Request and AI response only
-13.6%
-6/44
-A later chat turn is visible
-78.2%
-219/280
-An editor or paste action is visible
-93.6%
-191/204
+0%
+50%
+50%
+100%
+100%
+AI text in the final essay, all 71 sessions
+62 flagged
+36 missed
+of 98 surrender-leaning requests, flagged by a request
+on a near-empty page or a large paste with little typing
+Proposed prompt, untested: “Which sentence
+would you defend or change?”
+Where an editor could ask
+Dots are requests, by category:
+●
+surrender-leaning
+●
+offloading
+●
+augmenting
+●
+indeterminate
 0%
 81%
 None
