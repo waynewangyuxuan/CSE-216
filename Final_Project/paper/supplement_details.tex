@@ -64,7 +64,7 @@ I wrote codebook v1.0 from the proposal and Milestone 1, with AI help in organiz
 
 All windows were coded by AI agents in Claude Code. Coder A was Claude Opus 5.5 and Coder B was Claude Sonnet 5.5. Fresh agents worked on separate batches with sessions kept whole. They were instructed not to read each other's labels, and a transcript audit found that none did; the file system did not enforce this. Where they disagreed, a fresh Opus 5.5 adjudicator ruled between two labels shown with a seeded order flip that hid which coder was which. Temperature cannot be set in this tool, so labels are saved rather than regenerated. Briefs and prompts are in the supplementary materials. Transcripts were audited by script for each agent's file access and served model.
 
-Coding ran in three stages. The first took a sample of 100 windows (70 NIRVANA and 30 WildChat) from 37 sessions, with coders shown the last three earlier turns. The second coded all remaining NIRVANA windows under full history, reading one turn at a time and labeling each before opening the next, and recoded the 18 earlier windows with older unseen turns under a rule fixed in advance. It used 41 agents. The third coded the 35 WildChat conversations in the same way. A Claude Fable 5.1 agent separately coded a 20-window set that had been reserved for human coding. That comparison is a third AI consistency check and not human validation. the Barriers section of the paper explains why it replaced a human.
+Coding ran in three stages. The first took a sample of 100 windows (70 NIRVANA and 30 WildChat) from 37 sessions, with coders shown the last three earlier turns. The second coded all remaining NIRVANA windows under full history, reading one turn at a time and labeling each before opening the next, and recoded the 18 earlier windows with older unseen turns under a rule fixed in advance. It used 41 agents. The third coded the 35 WildChat conversations in the same way. A Claude Fable 5.1 agent separately coded a 20-window set that had been reserved for human coding. That comparison is a third AI consistency check and not human validation. The Barriers section of the paper explains why it replaced a human.
 % src: coding/REPORT.md; sessions/REPORT.md; wildchat/REPORT.md
 
 \subsection{Rule strength and review}
@@ -121,17 +121,17 @@ T3: the dwell gap (behavior-based alone 65.4 seconds, $p = 0.0035$) appears in e
 \subsection{RQ2 patterns}
 
 \begin{table}[tbp]
-\caption{Likely visibility of substitution patterns to the writer (analytic).}
+\caption{Which substitution patterns leave a trace in the log. The last column is what the same record does not show, including whether the writer noticed.}
 \label{tab:rq2}
 \small
-\begin{tabular}{p{0.33\linewidth}p{0.17\linewidth}p{0.39\linewidth}}
+\begin{tabular}{p{0.32\linewidth}p{0.28\linewidth}p{0.30\linewidth}}
 \toprule
-Pattern & Likely noticed? & Why \\
+Pattern & Trace in the log & Not in the log \\
 \midrule
-Whole paste of AI text (\code{D4 V0 U1}, 32 windows) & Origin yes; missing reasoning no & Pasting is deliberate and ownership is lower, but the writer types almost nothing afterward \\
-Surface-only iteration on an AI draft (\code{D2 V1 U4}, 30 windows, 21 surrender-leaning) & Less likely & The writer is busy with length and tone, which feels like editing \\
-Ideas from a generation request, written up in the writer's words (\code{D2 U7}, 52 windows, 37 augmenting by the rules; possible substitution of the ideas, which the rules cannot see) & Least likely & The writer types, so ownership need not fall, as with planning or reviewing use \cite{jelson2026chi}, and influence can go unnoticed \cite{bhat2026}. The codebook cannot see the origin of ideas, by design \\
-Request-only delegation in chat (R16) & Unknown & The log ends at the request, and the text may be used off-screen \\
+Whole paste of AI text (\code{D4 V0 U1}, 32 windows) & The paste of the AI text & Whether the writer evaluated the reasoning. The writer types almost nothing afterward \\
+Surface-only iteration on an AI draft (\code{D2 V1 U4}, 30 windows, 21 surrender-leaning) & Revision of length and tone & Whether that revision checked the claim \\
+Ideas from a generation request, written up in the writer's words (\code{D2 U7}, 52 windows, 37 augmenting by the rules) & The writer's typing & Where the idea came from. The codebook does not code the origin of ideas \\
+Request-only delegation in chat (R16) & The request & What happened to the text afterward \\
 \bottomrule
 \end{tabular}
 \end{table}
