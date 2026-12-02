@@ -1,0 +1,31 @@
+window_id,dataset,coverage,rule,original_category,behavior_judgment,category_judgment,flagged_field,review_note_en
+NIRVANA-e57-t05,NIRVANA,C1,R02,NEUTRAL_MECHANICAL,partly,partly,decision,"The assistant restated earlier feedback, and the writer reposted the source text. I questioned the decision label."
+NIRVANA-e51-t01,NIRVANA,C1,R15,SURRENDER_LEANING,agree,agree,,"The writer supplied a claim, asked the assistant to expand it with historical examples, then requested simpler wording."
+NIRVANA-e70-t04,NIRVANA,C2,R08,OFFLOADING,agree,agree,,"The writer copied and edited only the final sentence, then drafted a counterargument in the editor."
+NIRVANA-e28-t01,NIRVANA,C2,R18,AUGMENTING,agree,agree,,"After a conceptual question, the writer typed an extended argument in the editor without pasting."
+NIRVANA-e65-t03,NIRVANA,C2,R13,OFFLOADING,agree,agree,,"The assistant corrected grammar in a passage supplied by the writer. The D1, F5 and U1 labels fit."
+NIRVANA-e62-t02,NIRVANA,C2,R19,AUGMENTING,agree,agree,,"The writer requested examples of occupations, then drafted several paragraphs without copying a long passage."
+NIRVANA-e06-t06,NIRVANA,C1,R16,SURRENDER_LEANING,agree,agree,,"The writer asked the assistant to expand a full draft as a student, then grade it as a teacher. This supports V2."
+NIRVANA-e41-t01,NIRVANA,C1,R01,INDETERMINATE,agree,agree,,The prompt omitted the assignment. The assistant asked for it and supplied no substantive content.
+NIRVANA-e54-t02,NIRVANA,C2,R19,AUGMENTING,agree,agree,,"After requesting ideas, the writer typed two paragraphs and asked for feedback."
+NIRVANA-e74-t09,NIRVANA,C2,R06,SURRENDER_LEANING,agree,disagree,,"The writer pasted and edited only the introduction, less than half the reply, and rejected the conclusion because of its tone. I accepted the behavioral codes and disputed the surrender-leaning category."
+NIRVANA-e58-t05,NIRVANA,C2,R02,NEUTRAL_MECHANICAL,agree,agree,,"After asking for transition words, the writer continued drafting the body of the essay."
+WILDCHAT-8af2896cda07-t01,WildChat,C1,R16,SURRENDER_LEANING,agree,partly,,The writer moved to another request (U8). I could identify the generation request but could not see whether its output was adopted.
+NIRVANA-e61-t12,NIRVANA,C1,R04,OFFLOADING,partly,partly,verification,The writer pasted the assignment and requested alignment without identifying a specific flaw. I questioned the verification label.
+NIRVANA-e25-t14,NIRVANA,C1,R99,INDETERMINATE,agree,agree,,The writer adjusted the sentence count of an AI-written conclusion in chat. Adoption was unobserved.
+NIRVANA-e29-t05,NIRVANA,C2,R02,NEUTRAL_MECHANICAL,agree,agree,,"The writer looked up a definition, then continued drafting the essay."
+NIRVANA-e04-t16,NIRVANA,C2,R00,INDETERMINATE,partly,disagree,verification,I read the edit as substantive rewriting (U3) with no visible verification (V0). I disputed leaving verification unsettled and assigning an indeterminate category.
+NIRVANA-e44-t01,NIRVANA,C2,R13,OFFLOADING,agree,agree,,The writer pasted back grammar corrections to a self-written passage and added new sentences.
+NIRVANA-e64-t05,NIRVANA,C2,R16,SURRENDER_LEANING,agree,agree,,"The writer generated the essay in sections, copied three expanded body paragraphs and immediately requested a conclusion."
+NIRVANA-e26-t11,NIRVANA,C0,R02,NEUTRAL_MECHANICAL,agree,agree,,The writer finished with a courtesy message after drafting the essay. D0 fits the codebook's treatment of this case.
+NIRVANA-e43-t01,NIRVANA,C1,R05,INDETERMINATE,partly,agree,function,The request asked the assistant to locate errors. I preferred critique (F6) to transformation (F5) and accepted the indeterminate category after the refusal.
+NIRVANA-e35-t01,NIRVANA,C2,R19,AUGMENTING,agree,agree,,"The writer provided a four-paragraph draft, asked about a hypothetical consequence, then added an argument in the editor."
+WILDCHAT-14140e33cb98-t01,WildChat,C1,R00,INDETERMINATE,partly,disagree,prior_own_work,"An unsettled prior-work field triggered R00. I favored surrender-leaning because the D2, F4 and V1 conditions for R15 do not require that field."
+WILDCHAT-6dad62e0a326-t05,WildChat,C1,R16,SURRENDER_LEANING,agree,partly,,"The writer requested parts of a comparative essay, then moved to the next question. The chat did not show whether the answer was adopted."
+WILDCHAT-2849709b14c2-t08,WildChat,C0,R03,INDETERMINATE,agree,agree,,"The conversation ended at this exchange, leaving the next action unobserved."
+WILDCHAT-5c7a56d88bea-t01,WildChat,C1,R13,OFFLOADING,agree,agree,,"The writer asked for a translation of a self-written English passage, then asked to shorten an expanded English draft."
+WILDCHAT-953148aa3d57-t04,WildChat,C1,R13,OFFLOADING,agree,agree,,"The writer supplied sentences from their academic paper one at a time for polishing. D1, F5 and U8 fit."
+WILDCHAT-f432a63be5a3-t04,WildChat,C1,R02,NEUTRAL_MECHANICAL,agree,agree,,"The writer requested a citation-format change. O15, F8 and D0 fit."
+WILDCHAT-f3397aeca0f6-t08,WildChat,C1,R18,AUGMENTING,agree,agree,,"The writer asked whether psychological and economic factors fit the study, then followed up with a revised research question."
+WILDCHAT-9dff96b50f4f-t04,WildChat,C0,R02,NEUTRAL_MECHANICAL,agree,agree,,The last request concerned teaching techniques rather than a writing task. No later action was visible.
+WILDCHAT-bc60326cb766-t08,WildChat,C1,R15,SURRENDER_LEANING,agree,agree,,The writer requested a full essay and followed up with tone and wording constraints. V1 fits.

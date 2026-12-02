@@ -1,0 +1,85 @@
+{
+ "n_windows": 100,
+ "coverage_not_indeterminate": 0.79,
+ "by_category": {
+  "SURRENDER_LEANING": 37,
+  "INDETERMINATE": 21,
+  "OFFLOADING": 16,
+  "NEUTRAL_MECHANICAL": 14,
+  "AUGMENTING": 12
+ },
+ "by_category_strength": {
+  "AUGMENTING/moderate": 6,
+  "AUGMENTING/weak": 6,
+  "INDETERMINATE/-": 21,
+  "NEUTRAL_MECHANICAL/moderate": 14,
+  "OFFLOADING/moderate": 13,
+  "OFFLOADING/weak": 3,
+  "SURRENDER_LEANING/moderate": 16,
+  "SURRENDER_LEANING/strong": 2,
+  "SURRENDER_LEANING/weak": 19
+ },
+ "by_rule": {
+  "R00": 1,
+  "R01": 2,
+  "R02": 14,
+  "R03": 6,
+  "R05": 2,
+  "R06": 2,
+  "R07": 1,
+  "R08": 6,
+  "R09": 2,
+  "R10": 1,
+  "R11": 5,
+  "R12": 1,
+  "R13": 7,
+  "R14": 2,
+  "R15": 9,
+  "R16": 18,
+  "R17": 3,
+  "R18": 5,
+  "R19": 2,
+  "R20": 1,
+  "R99": 10
+ },
+ "by_dataset": {
+  "NIRVANA": {
+   "n": 70,
+   "coverage_not_indeterminate": 0.829,
+   "by_category": {
+    "SURRENDER_LEANING": 22,
+    "AUGMENTING": 12,
+    "INDETERMINATE": 12,
+    "OFFLOADING": 12,
+    "NEUTRAL_MECHANICAL": 12
+   }
+  },
+  "WildChat": {
+   "n": 30,
+   "coverage_not_indeterminate": 0.7,
+   "by_category": {
+    "SURRENDER_LEANING": 15,
+    "INDETERMINATE": 9,
+    "OFFLOADING": 4,
+    "NEUTRAL_MECHANICAL": 2
+   }
+  }
+ },
+ "by_coverage": {
+  "C0": {
+   "n": 8,
+   "coverage_not_indeterminate": 0.25
+  },
+  "C1": {
+   "n": 57,
+   "coverage_not_indeterminate": 0.807
+  },
+  "C2": {
+   "n": 35,
+   "coverage_not_indeterminate": 0.886
+  }
+ },
+ "unrecognized": [
+  "NIRVANA-e06-t02"
+ ]
+}
