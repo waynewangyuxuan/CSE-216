@@ -1,0 +1,16 @@
+{
+  "window_id": "NIRVANA-e01-t01",
+  "domain": "ESSAY_TASK",
+  "prior_own_work": "NONE_VISIBLE",
+  "operation": "O10",
+  "function": "F4_GENERATE",
+  "object": "CLAIM",
+  "decision": "D4_AI_PROPOSAL_TAKEN",
+  "verification": "V0_NONE_VISIBLE",
+  "uptake": "U1_EDITOR_DIRECT",
+  "confidence": "MEDIUM",
+  "u4_subtype": "",
+  "evidence_note": "The writer requested a sentence for an essay and incorporated it in full.",
+  "flag_field": "",
+  "flag_note": ""
+}

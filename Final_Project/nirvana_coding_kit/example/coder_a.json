@@ -1,0 +1,16 @@
+{
+  "window_id": "NIRVANA-e01-t01",
+  "domain": "ESSAY_TASK",
+  "prior_own_work": "NONE_VISIBLE",
+  "operation": "O08",
+  "function": "F4_GENERATE",
+  "object": "CLAIM",
+  "decision": "D4_AI_PROPOSAL_TAKEN",
+  "verification": "V0_NONE_VISIBLE",
+  "uptake": "U1_EDITOR_DIRECT",
+  "confidence": "HIGH",
+  "u4_subtype": "",
+  "evidence_note": "The writer requested a thesis and pasted the returned claim unchanged.",
+  "flag_field": "",
+  "flag_note": ""
+}
