@@ -1,0 +1,2 @@
+- id 92: "filtered out" reads as 'removed'; 筛出的 means the conversations selected by the filter. `| Writing conversations filtered out | 2,236 |` → `| Writing conversations selected | 2,236 |`
+- id 109: 硬了很多 means the conclusions became much more solid; "much harder" reads as 'more difficult'. `which makes the conclusions much harder.` → `which makes the conclusions much more solid.`

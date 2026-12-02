@@ -1,0 +1,118 @@
+[
+ {
+  "id": 73,
+  "en": "Rewriting the plan for the new direction, then starting three parallel bets."
+ },
+ {
+  "id": 74,
+  "en": "**Starting three parallel bets at once**"
+ },
+ {
+  "id": 75,
+  "en": "**Bet 5: inference layer (codebook v1.2)**: starting from the literature, write the rules that take the Q1–Q5 codes to a characterization of each window, calibrate them on the 100 windows already labeled, and freeze them before the new labels come out."
+ },
+ {
+  "id": 76,
+  "en": "**Bet 6: all NIRVANA sessions**: label all 347 windows with v1.1 so that all 71 sessions are complete."
+ },
+ {
+  "id": 77,
+  "en": "All three bets are running in parallel; none has results yet:\n\n| Bet | What it does | Output |\n|---|---|---|\n| Bet 5 | Write inference rules from the literature that take the Q1–Q5 codes to a characterization of each window (offloading, surrender, augmenting, neutral, can't tell), calibrate on the 100 already labeled, and freeze them before the new labels come out | codebook v1.2 |\n| Bet 6 | Finish labeling NIRVANA's 347 windows so all 71 sessions are complete; coders can see the full conversation history, which fixes the earlier limit of seeing only the first 3 turns | Complete NIRVANA sessions |\n| Bet 7 | Filter formal long-form writing out of the whole WildChat corpus: LLM-labeled seeds → keywords plus embedding → LLM review, with an accuracy estimate, then code by whole conversation | At least 30 conversations, about 150 windows |\n\n**A few arrangements:**\n- **Keeping the rules from bending to the data:** the coders in Bet 6 and Bet 7 can't see the inference rules; Bet 5 has to freeze and commit its rules before it can see the new labels.\n- **Already updated:** the plan, the idea list and the verification method are all revised. I reran the codebook and coding pipelines, and the results exactly match the committed versions.\n- **Git:** each checkpoint is committed to local `final-project`, not pushed.\n- **Not decided yet:** whether to do a mockup for the final; the plan marks it as optional for now.\n\nWhen each bet finishes, I'll check its results first and then tell you."
+ },
+ {
+  "id": 78,
+  "en": "All three bets are still running: Bet 6 has finished labeling batch 11 (A 11), with 6 batches still running.\n\n**There was a small git problem, already handled:** the three bets share one git index, so when Bet 5 committed, it also committed the 28 files Bet 7 had staged into `ff704c6`. I checked, and those files contain only ids, hashes, labels and scripts, no dataset text, so the commit history stays as is and is not rewritten.\n\nI've told all three sessions: from now on, every commit uses `git commit -- <own paths>`, committing only their own files.\n\nFrom that commit, Bet 7 has selected 35 conversations, 151 windows, and is coding them."
+ },
+ {
+  "id": 79,
+  "en": "None of the three bets has finished:\n\n- **Bet 5:** waiting for results from two reviewers.\n- **Bet 6:** the adjudication agent is handling disagreements; when it's done it will produce the final labels.\n- **Bet 7:** self-checked that the 28 files that went into the Bet 5 commit by mistake contain no dataset text, and recorded this in the decision log."
+ },
+ {
+  "id": 80,
+  "en": "Bet 5's counterexample check found that in the first batch of 48 windows, the rules got 8 wrong, mainly because partial verbatim pasting was counted by rule R06 as \"author keeps control\". It will wait for the second batch's results and then revise the rules all together."
+ },
+ {
+  "id": 81,
+  "en": "All three bets are still in progress:\n\n- **Bet 5:** v1.2 is assembled; it is rechecking the 16 windows affected by the rule changes, and only after that will it write the report and freeze.\n- **Bet 6:** adjudicating, with 3 disagreement packets left.\n- **Bet 7:** embedding is running on the GPU, and the adjudication agent is also handling disagreements."
+ },
+ {
+  "id": 82,
+  "en": "Bet 6 has only the last disagreement packet (packet 5) left in adjudication."
+ },
+ {
+  "id": 83,
+  "en": "All three bets are wrapping up, but none is fully done:\n\n- **Bet 5:** codebook v1.2 is frozen and committed; waiting for the gate critic.\n- **Bet 6:** final labels for the 347 NIRVANA windows are committed; also waiting for the critic.\n- **Bet 7:** 35 WildChat conversations are coded, but the full-corpus embedding is still running, so the accuracy estimate and the full filtering pipeline aren't out yet.\n\nThe freeze order is fine: when v1.2 was frozen, Bet 6's coder labels were already saved but the final labels hadn't been produced yet; Bet 7's labels were committed after the freeze. Bet 5 indeed did not open the new labels; this still needs the critic to confirm."
+ },
+ {
+  "id": 84,
+  "en": "Bet 5 has written its handoff notes and is waiting for the critic's recheck results."
+ },
+ {
+  "id": 85,
+  "en": "**Bet 5 is done: the v1.2 inference rules are frozen and committed, and the gate passed after the recheck.** I reran the script, and the results and the freeze hash both match. See the report for details.\n\n## Characterization distribution of the 100 labeled windows\n\n| Characterization | NIRVANA (70) | WildChat (30) | Total |\n|---|---|---|---|\n| surrender-leaning | 22 | 15 | **37** (strong 2, medium 16, weak 19) |\n| offloading | 12 | 4 | 16 |\n| augmenting | 12 | 0 | 12 |\n| neutral/mechanical | 12 | 2 | 14 |\n| can't tell | 12 | 9 | 21 |\n\nThere are 22 rules in total, matched in order, and every window gets exactly one characterization.\n\n## Basis\n\n- **surrender:** Shaw & Nave.\n- **offloading:** Risko & Gilbert, plus Shaw & Nave's conditions.\n- **augmenting:** has literature support, mainly Contractor & Reyes and Maier, so it's kept.\n- **neutral/mechanical:** no literature source; it's a category the project defined itself.\n\nAll citations were checked against the original texts.\n\n## Weaknesses to note\n\n1. **WildChat's surrender is too broad.** All 15 surrender-leaning windows were judged only on \"asking the AI to write\", because the conversation doesn't show whether the output was later adopted. In other words, surrender-leaning in WildChat basically equals \"had the AI write it\", and these are all weak inferences.\n2. **Calibration results are optimistic.** The rules were revised on these 100 windows, so the 79% coverage is inflated; the real test is applying the frozen rules to the new data from Bet 6 and Bet 7.\n3. **No human has read these characterizations.** The counterexample check was done by 3 AI readers; the first draft had 17 wrong, and of the 16 rechecked after revision, 3 were still wrong, kept as known misjudgments.\n4. **One rule never fired.** There was no \"reason-based checking\" in the sample, so the relation between checking behavior and offloading wasn't tested either.\n\nBet 6 and Bet 7 are still running; once both are done, Bet 8's analysis and the Milestone 2 draft will start."
+ },
+ {
+  "id": 86,
+  "en": "Neither Bet 6 nor Bet 7 has finished:\n\n- **Bet 6:** waiting for the recheck critic; it will wrap up once that passes.\n- **Bet 7:** using an LLM to review the 2,241 conversations ranked by embedding; at the unit price from the seed stage, this is estimated to cost about 15 dollars."
+ },
+ {
+  "id": 87,
+  "en": "**Bet 6 is done: all 347 NIRVANA windows are labeled, and all 71 sessions are complete.** The gate failed the first time because of one untrue statement and passed after the recheck; results are all committed locally, not pushed. I reran the script and recounted, and the results match. See the report for details.\n\n| Metric | Result |\n|---|---|\n| Coverage | 347 windows: 277 newly labeled this time, 18 relabeled with full history, 52 carried over from Bet 4 |\n| Agreement (295 windows) | `decision` κ 0.80, `verification` 0.79, `uptake` 0.85, all a bit lower than Bet 4 |\n| Unresolved | 16 of 3,123 label units |\n| Blinding | Coders stayed within bounds; two adjudication agents read later content ahead of time, so new agents redid the work, and the conclusions didn't change |\n\n- **Full history had a small effect.** Among the 18 relabeled windows, 5 had 6 labels changed in total. The two problem labels flagged in Bet 4 were both changed this time, as expected.\n- **`verification` is weak on C2.** κ 0.48, with a CI lower bound of only 0.17; most disagreements are whether it's `V0` or `V1`.\n- **Adjudication clearly favors A.** 159 to 45, more lopsided than Bet 4, and the adjudication agent uses the same model as A. Disputed labels should all be treated as judgments leaning toward A.\n- **All AI judgments.** All the numbers are still only agreement between AIs.\n\nBet 7 is still using an LLM to review the 2,241 candidate conversations. When it's done, I'll start Bet 8: apply the frozen v1.2 rules to all the data, do the session analysis, and draft Milestone 2."
+ },
+ {
+  "id": 88,
+  "en": "Bet 7 is running the accuracy audit; it will start writing the report only after the audit results are out."
+ },
+ {
+  "id": 89,
+  "en": "how's it going"
+ },
+ {
+  "id": 90,
+  "en": "Bet 7 is checked; now starting Bet 8."
+ },
+ {
+  "id": 91,
+  "en": "**Bet 8: analysis and M2 draft**. This session will apply the frozen v1.2 rules to all coded windows, do the session analysis and figures, then draft Milestone 2."
+ },
+ {
+  "id": 92,
+  "en": "Bet 7 is done, and I checked it myself. Bet 8 has started running.\n\n**Bet 7 (WildChat writing conversations) results**\n\n| Item | Result |\n|---|---|\n| Total usable conversations | 139,736 |\n| Writing conversations selected | 2,236 |\n| Filter precision | 98%: another model spot-checked 120 and agreed with 118 (not a human check) |\n| Recall | About 12%; only a small share of writing conversations were found |\n| Newly coded data | 35 full conversations drawn from a random sample, 151 windows in total |\n| Agreement between the two coding models (κ) | decision 0.92 / verification 0.94 / uptake 0.92 (only agreement between two AIs) |\n| Adjudication bias | 54:17, favoring coder A, which is the same model as the adjudicator |\n| My check | Rerun matches; the 35 conversations and 151 windows all line up; the committed files contain only hashes and labels, no conversation text; committed locally, not pushed |\n\n**Data available for analysis now**\n\n| Dataset | window | session |\n|---|---|---|\n| NIRVANA | 347 | 71, all complete |\n| WildChat (new) | 151 | 35, all complete |\n| WildChat (old) | 30 | Incomplete |\n\n**What Bet 8 is doing**\n\nBet 8: Analysis and Milestone 2 draft goes in several steps:\n1. Apply the frozen v1.2 rules unchanged to all the data above. This is also v1.2's first test on new data.\n2. Do session-level analysis and figures: timelines, transitions between categories, back-and-forth jumps between offloading and surrender, order of appearance.\n3. Find recurring patterns, and pick 2–3 complete sessions to write up as narratives.\n4. Start a separate agent dedicated to rebutting each finding, and keep the ones that hold up.\n5. Draft M2.\n\nIt will notify me when done, and I'll check before telling you."
+ },
+ {
+  "id": 93,
+  "en": "Bet 8 has finished two steps:\n- **Rule test**: the frozen v1.2 rules were applied unchanged to 428 new windows, and 78.5% (336) got a definite category. Bet 5 was 79% on the original 100 windows, so it barely dropped on new data.\n- **Session metrics**: metrics for the 106 complete sessions are all computed.\n\nNow an independent agent is rebutting these findings one by one. Once the rebuttal results are out, Bet 8 will revise the M2 draft accordingly, and when it's done I'll check and tell you."
+ },
+ {
+  "id": 94,
+  "en": "Bet 8's findings and M2 draft are written, and they're now in a final check. The check covers four items:\n- every conclusion can be traced to a file;\n- the rerun results are exactly the same;\n- the v1.2 rules have not been changed;\n- the committed files contain no conversation text.\n\nBet 8 will fix the problems the check finds and then wrap up, after which I'll check it myself once more and tell you."
+ },
+ {
+  "id": 95,
+  "en": "Bet 8 has fixed the problems the check found (commit `0fd14be`). The checker is rechecking item 1: whether every conclusion can be traced to a file. Once the recheck passes, Bet 8 wraps up and I'll check it myself again."
+ },
+ {
+  "id": 96,
+  "en": "Bet 8 is done, and I checked it myself. The M2 draft is written: M2_draft.md, about 5,250 words; there are also narratives of 3 complete sessions in narratives.md.\n\n**My check**\n\n| Check | Result |\n|---|---|\n| v1.2 rules unchanged | The rule file's hash matches the one at freeze time |\n| Rerun | Finished normally; the result files didn't change at all |\n| Any conversation text in the committed files | None. A script checked 39 files |\n| Figures | 15, in `analysis/figures/` |\n| Commits | 10, all local, not pushed |\n\n**Main findings** (all went through rebuttal by an independent agent)\n\n| Finding | Numbers | Caveat |\n|---|---|---|\n| v1.2 still works on new data | 78.5% of new windows got a definite category; 79% on the original 100 windows | Only shows it can assign a category, not that the category is right. Without R16 it drops to 60% |\n| Shares of surrender-leaning vs. thinking support (offloading + augmenting) | NIRVANA 28% / 43%; WildChat 46% / 17% | The two datasets differ a lot and should be read separately. WildChat's surrender rests almost entirely on R16, i.e. \"only asking the AI to write\" |\n| Strong surrender (pasting AI text directly, own draft not visible, and no checking) | 15 windows, all in NIRVANA | Only NIRVANA has editor logs, so only it can be judged up to \"strong\" |\n| Shifting to thinking support after surrender | 17 of 29 sessions in NIRVANA; only 2 of 21 in WildChat | WildChat is lower partly because the editor isn't visible |\n| Behavior-based surrender appears later in the session | Mean position 0.58, vs. 0.50 after random shuffling, p=0.01 | No multiple-comparison correction; may be partly caused by the rules themselves |\n| Conclusions rewritten after rebuttal | \"surrender persists\", \"there is an escalation trend\", \"surrender becomes less frequent\" all don't hold | The draft no longer says these |\n\nTwo more points:\n- The reviewer favors coder A, which is the same model as itself: in windows where the two coders reached different conclusions, the final result followed A in 44 and B in 12. The draft states this.\n- Your `Reflection/method_reflection.pdf` and `.txt` show as modified in git. That wasn't done by an agent, and I didn't touch them. This repo is public, so be careful not to include them when you commit.\n\nThe next step is for you to read the M2 draft on November 14, until you can defend it, and then submit it yourself. M2 is due November 15."
+ },
+ {
+  "id": 97,
+  "en": "sum up what happened in 10 Chinese characters"
+ },
+ {
+  "id": 98,
+  "en": "Analysis done, M2 draft written"
+ },
+ {
+  "id": 99,
+  "en": "no, I mean the core conclusions of M2 here, explain them clearly in at most 3 sentences and at most 10 numbers"
+ },
+ {
+  "id": 100,
+  "en": "1. The frozen v1.2 rules applied to 428 new windows gave a category for 78.5%, almost the same as the 79% at calibration, which shows this framework for inferring categories from behavior still works on new data.\n2. The share of surrender-leaning is 28% in NIRVANA and 46% in WildChat. But WildChat's is almost all weak evidence of the \"only asking the AI to write\" kind; strong surrender, pasting AI text directly, own draft not visible, and no checking, has only 15 cases, all in NIRVANA.\n3. Of the NIRVANA sessions where surrender appeared, 17 of 29 later went back to using AI in a thinking-support way; the claims that \"surrender persists\" and \"it gradually escalates\" did not hold up when tested."
+ },
+ {
+  "id": 101,
+  "en": "we don't have to be especially conservative at first.\n\n\nwhat are the core patterns we actually observed"
+ }
+]

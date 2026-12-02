@@ -1,0 +1,102 @@
+[
+ {
+  "id": 121,
+  "en": "[country] should be the US. Because it was done in the US.\n\n\nDo you think this length is okay?\n\nAnd I want to do more visuals, whether charts or diagrams. Right.\n\nUse diagrams to show our examples, the labeling, or the important concepts, right?"
+ },
+ {
+  "id": 122,
+  "en": "The country will be changed to USA, and the diagrams and charts have already been handed to the paper session.\n\n**The length is fine.** The main text is 17 pages, about 7,600 words, and the limit is about 20 pages; the grading also looks at \"no longer than needed.\" The problem isn't the length, it's that it leans too much on tables: right now there are 9 tables and only 5 figures. So this time no words get added; figures replace tables and some of the text, and the main text stays within 20 pages.\n\n**Diagrams to add**\n\n| Diagram | What it makes clear |\n|---|---|\n| From behavior to inference | observed behavior → Q1–Q5 codes → rules → category, marking which step is observation and which is inference |\n| The structure of one window | request → AI reply → next step, and where each code is read from |\n| Labeling example | Walk through the full labeling process once, contrasting whole-block pasting with picking and choosing |\n| Concept map | The boundaries between surrender, offloading and augmenting, and where each behavior falls |\n| Data and method pipeline | How the two datasets are filtered down to 528 windows and 106 sessions, and who did each step |\n| window → session → archetype | How the three levels of units connect |\n| What happens after the AI reply | Timeline comparison of whole-block pasting and picking and choosing (typing, dwelling, going back to the chat box) |\n| Two log signals | Where in the writing process they trigger, and what reminder they give |\n\n**Charts**: pick the strongest from the existing 25 analysis figures, such as the session archetype sequence chart and the dwell time chart. Each thesis gets at least one figure.\n\n**Shared requirements**\n- Each category has one fixed color throughout the paper, distinguishable for colorblind readers and in black-and-white printing.\n- Examples use paraphrases of real windows with their IDs, or are clearly labeled \"constructed for illustration\"; no quoting of the dataset's original text.\n- Every number in a figure can be traced back to the analysis results.\n- Every figure has alt text; I'll look at the rendering page by page, and then an independent agent will check it.\n\nWhen it's done I'll check the rendering, then let you know."
+ },
+ {
+  "id": 123,
+  "en": "Right, can we use a bet to manage this final paper writing work?"
+ },
+ {
+  "id": 124,
+  "en": "Yes, it's set up: all the final paper work goes under bet `0011-final-paper`, which stays open until the December 7 submission. The message has been sent to the paper session and is in the queue; it will merge once its current round finishes. The `0012-paper-visuals` I just opened will be merged in and then deleted.\n\n**This bet's goal**: you can submit the paper PDF and supplementary materials before 8 p.m. on December 7.\n\n**What it covers**\n\n| Item | Status |\n|---|---|\n| Diagrams and charts | In progress |\n| Merging in M2 feedback | After November 15 |\n| Your 9 TODOs | Waiting on you |\n| Completing the references (44 missing fields) | To do |\n| Chat log PDF and supplementary materials packaging | To do; you need to decide how to handle the original text |\n| Final compile, spelling and pre-submission checks | Done last |\n\nFrom now on, paper-related work goes into this bet, with a checkpoint recorded each time a piece is finished."
+ },
+ {
+  "id": 125,
+  "en": "The two bets have been merged into `0011-final-paper`, open until December 7, and the `0012` folder has been deleted. The new figures are done, and an independent agent is checking the rendering page by page. Once it finishes fixing things, I'll check and let you know."
+ },
+ {
+  "id": 126,
+  "en": "The figure problems are fixed and committed (`856228d`), and a new agent is re-checking on the rendered pages. The main text is now exactly 20 pages, at the limit, so when M2 feedback is merged in later there will need to be matching cuts. After the re-check passes I'll check the rendering, then let you know."
+ },
+ {
+  "id": 127,
+  "en": "The figures are in, I've checked them, and they're pushed to `final-project`. The paper now has 11 figures and 3 tables (it was 5 figures and 9 tables), and main.pdf is ready to look at. The country has also been changed to USA.\n\n**My checks**\n\n| Check | Result |\n|---|---|\n| Page count | 20 pages of main text, 27 pages total |\n| Compile | No errors, no overflowing lines |\n| Spelling script | Passed |\n| Figure alt text | All 11 have it |\n| Original conversation text | None; re-compared all files |\n| Rendering | I looked at thumbnails of all main-text pages, and zoomed in on the concept map and the labeling example; text is clear and colors are consistent |\n\n**The two new figures most worth looking at first**\n- **Concept map**: the x-axis is whose content it is, the y-axis is whether the text went through the writer's hands. All the behaviors are placed on the figure, so you can see at a glance where the surrender region is. This figure is basically T1.\n- **Labeling example**: on one page it contrasts whole-block pasting (e41) and picking and choosing (e24), going all the way from the log paraphrase to codes, rules and category, marking which parts are observation and which are inference.\n\n**Still to watch**\n- The main text is exactly at the 20-page limit. When merging in M2 feedback or adding content, there need to be matching cuts.\n- The 4 small fixes from the last round of checks have been made, but not re-checked.\n- The 44 missing reference fields haven't been filled in yet.\n- The full proofread and the 9 TODOs are still yours.\n\nM2 is still due first: you read the draft on November 14 and submit on November 15."
+ },
+ {
+  "id": 128,
+  "en": "It's too long. Do you think it's possible to keep it within 11 pages, the main text?"
+ },
+ {
+  "id": 129,
+  "en": "First I'll look at the assignment's page requirements and how many pages each section takes now, then decide how to cut."
+ },
+ {
+  "id": 130,
+  "en": "The layout is fine: the main text ends in the middle of page 11, with about half a page left, enough for what the review comments ask to be added. Now waiting for the independent check results; once they come in, I'll make the fixes and then commit."
+ },
+ {
+  "id": 131,
+  "en": "Yes, the main text is now exactly 11 pages, and it's pushed. The assignment only sets a maximum of 20 pages, no minimum; the grading also has a line about \"no longer than needed,\" so shortening doesn't cost anything. The total is still 27 pages because the appendix got longer, and references and appendices don't count toward the page count.\n\n| Part | How it's handled now |\n|---|---|\n| Required sections | All kept in the main text; Related Work is still 3 paragraphs |\n| The four theses and the answers to the 3 RQs | Kept in the main text, with only the key numbers |\n| 6 figures in the main text | labeling example, concept map, what happens after pasting, own work, dwell, signals |\n| 5 figures moved to the appendix | data pipeline, window structure, category distribution, six archetypes, essay outcomes |\n| Text and tables moved to the appendix | filtering and coding details, agreement table, RQ2 table, AI use detail table, full Barriers record, more detailed Limitations |\n\n**Check results**\n- Compile has no errors or overflows, the spelling script passes, and every number in the main text can be found in the long version.\n- An agent that didn't take part in the rewrite compared the long and short versions and raised 8 must-fixes and 4 minor issues. I fixed all of them, but these fixes weren't re-checked.\n- The most important one was an error I newly introduced: \"the LLM screened all 837,989,\" when actually only the sampled part was screened. A few other places got back qualifiers like \"only in NIRVANA\" and \"the two datasets combined.\"\n\n**What you need to know**\n- Page 11 has about half a page left. When M2 feedback is merged in later, any added content needs matching cuts.\n- The six-archetype figure was moved to the appendix because it's more than half a page tall. The main text still describes the six types and the two examples e41 and e24. If you want the figure back in the main text, another figure needs to be swapped out.\n- The main-text Barriers is a condensed version. When you rewrite \"What I learned,\" check both places: the main text and the appendix Process Record.\n- The full proofread and the 9 TODOs are still yours, and the 44 missing reference fields haven't been filled in yet.\n\nThe paper is in main.pdf."
+ },
+ {
+  "id": 132,
+  "en": "Do you really think it's good for our appendix to be this long?\nAnd doesn't the citation section need to start on a new page by itself?\n\n\nMainly, do you think we need this many appendices?"
+ },
+ {
+  "id": 133,
+  "en": "Not necessary to have this many. Last round, to avoid losing content, I moved all the details into the appendix. The result is the main text got shorter, but the total is still 27 pages, so the reader doesn't actually have less to read. I haven't changed anything yet this time.\n\n**The current appendix (pages 12 to 27)**\n\n| Appendix | Pages (approx.) | Suggestion |\n|---|---|---|\n| A Codebook | 6 | **Keep**. The assignment requires it; missing it costs 15 points |\n| B Method details | 4 | Keep only the agreement table; put the rest in the supplementary |\n| C More results | 2 | Keep only the archetype figure; put the rest in the supplementary or delete it |\n| D More Limitations | 1 | Delete; it repeats the main text. Useful numbers go back into the main text or the supplementary |\n| E Full process record | 1 | Put in the supplementary |\n| F AI use detail table | 1 | Keep; this table is the evidence for the AI statement. It could also go only in the supplementary |\n\nThat would make the appendix about 8 to 9 pages and the full paper about 21 pages. The assignment already requires a supplementary submission, so the details fit better there.\n\n**There's one problem to fix along with this**: the assignment requires the Method to state the study duration and the tools used. This time I moved both of these to Appendix B, and the main text now barely mentions them. These two need to go back into the main text, about two sentences, which fits on page 11.\n\n**The references don't need to start on a new page**. The assignment doesn't require it, and the ACM template by default puts them right after the main text. Right now they start in the middle of page 11, which is fine."
+ },
+ {
+  "id": 135,
+  "en": "Split up Appendices B–E: keep the agreement table, the archetype figure and the AI use table in the paper, and put the rest in a separate supplementary file. Also put the Method's duration and tools back into the main text."
+ },
+ {
+  "id": 136,
+  "en": "The appendix is cut down and pushed. The full paper went from 27 pages to 20, and the main text is still 11 pages. This round I didn't have an independent agent review it again; I only ran the automatic checks and looked over the page thumbnails.\n\n| Part | Pages | Content |\n|---|---|---|\n| Main text | pages 1–11 | 6 figures |\n| References | pages 11–13 | right after the main text |\n| Appendix A | pages 13–18 | codebook (required by the assignment) |\n| Appendix B | pages 19–20 | agreement table, archetype figure, AI use detail table |\n\n**What was moved out**: into a separate 8-page file, supplement_details.pdf, including the full data filtering and coding process, 4 figures, the RQ2 table, more detailed results and Limitations, and the full process record. It will be submitted as supplementary along with the paper.\n\n**What was added back to the main text**\n- The study duration and tools used, as the assignment requires.\n- How the codebook was revised and when it was frozen.\n- When the rules were frozen, the labels for the later windows were already in git; this limitation is now written into Limitations.\n- Why the point \"the framework can distinguish cases existing frameworks can't\" didn't hold up.\n\n**Check results**: compile has no errors, the spelling script passes, the numbers in both files can be found in the long version, and there's no original conversation text.\n\n**Still to watch**\n- The supplementary file also has a `[city]` placeholder; change it together with the paper's affiliation.\n- The two tables on page 19 are placed above the Appendix B heading. The content is fine, the layout is just a bit odd; it can be adjusted at finalization."
+ },
+ {
+  "id": 137,
+  "en": "What do you mean the layout is a bit odd?"
+ },
+ {
+  "id": 138,
+  "en": "It means the two tables in Appendix B ended up before B's heading. The content itself is fine.\n\nPage 19 is currently laid out like this from top to bottom:\n\n1. Table A9 (agreement between AIs)\n2. Table A10 (AI use details)\n3. Only at the bottom of the page do the heading **B Agreement, Session Archetypes and AI Use** and the text introducing these two tables appear\n\nA reader turning to page 19 will see the two tables first, then the section heading they belong to, so they look like tables from Appendix A.\n\nThe reason is that LaTeX treats tables as floats and places them at the top of the page by default. B's heading and text are in the middle of the page, so the two tables got pushed above the heading.\n\nThe fix is simple: have B start on a new page, and pin the tables after the text. The cost is the appendix may grow by about half a page to one page, making the paper 20 or 21 pages total. The main-text page count isn't affected. Let me know if you want it changed."
+ },
+ {
+  "id": 139,
+  "en": "okay, fix it, 20 pages total is fine with me."
+ },
+ {
+  "id": 140,
+  "en": "The Appendix B heading problem is fixed, but it added a page. I'm adjusting the order of figures and tables to get the paper back to 20 pages."
+ },
+ {
+  "id": 141,
+  "en": "Fixed, the paper is still 20 pages total, and it's pushed. I looked at the rendered pages, and the tables are all in the right place.\n\n- **Page 19**: first the Appendix B heading and a paragraph of explanation, then Table A9 (agreement between AIs) and Table A10 (AI use details).\n- **Page 20**: the six-archetype figure.\n\nTo fit both tables on the same page, Table A10's font size was reduced one step; it's still readable when printed. Compile and format checks both pass, and the main text is still 11 pages."
+ },
+ {
+  "id": 142,
+  "en": "okay, next do an editing-wise check, references and stuff, okay?"
+ },
+ {
+  "id": 144,
+  "en": "All 31 references have been checked, and the related fixes are also written into the script that generates refs.bib. Now reading through the main text paragraph by paragraph, looking at wording, cross-references and outdated statements."
+ },
+ {
+  "id": 145,
+  "en": "The editorial proofreading is done and pushed (6476415, 8878509). All 32 references were checked one by one against the official records in Crossref, DataCite and arXiv.\n\n**References**\n\n| Problem | Entries involved | Handling |\n|---|---|---|\n| Incomplete author lists | Lee 2025, Tankelevitch 2024, Yang 2025, Kosmyna 2025, NIRVANA | Completed |\n| Authors with only surnames, no given names | Padmakumar 2026 | Added full names |\n| Missing pages, volume/issue, publisher | Most conference and journal papers | Added from the official records; Poquet changed to a chapter in an LNCS book |\n| Internal notes mixed into the bibliography | Bastani (\"Read as the working-paper version\"), Reza, Shaw | Removed |\n| Title changed on arXiv | Yukita (v4 changed the title) | Switched to the current title; CITATIONS.tsv records the old title used in v1–v3 |\n| **Cited record has been deleted** | Mallissery 2026 (Zenodo returns 410 Gone) | Removed this citation and the half-sentence it supported (the Reliance Index sentence); now 31 entries |\n\nCompile warnings went from 44 down to 13. The remaining 13 can't be removed: four journal papers have only article numbers and never had page numbers; ICLR 2024 also has no pagination.\n\nrefs.bib is generated by `scripts/build_refs.py`, so the fixes were written into that script and won't be lost on regeneration.\n\n**Main-text wording**\n\n- \"random seed of 1,200\" was changed to \"random sample of 1,200\". CS readers would read seed as a random number seed.\n- \"this draft was written on November 8\" was outdated; changed to \"first drafted on November 8 and revised through November 23\".\n- \"it is 0.18 and 0.26\" didn't make clear which number goes with which case; changed to \"0.18 with a draft and 0.26 without\".\n- The word order of the NIRVANA sentence describing the 30-minute essay was smoothed out.\n\nAll checks pass: compile, spelling, the 9 TODOs, and the supplementary materials check are all fine. The main text is still 11 pages, 20 pages total. The page count in TODO_WAYNE was also changed from 27 to 20.\n\nNot done yet: your own read-through, and your part of the 9 TODOs, such as `[city]` and stating in the AI use statement what you reviewed yourself."
+ },
+ {
+  "id": 146,
+  "en": "Tell me about the todos."
+ },
+ {
+  "id": 147,
+  "en": "Everything left is written in TODO_WAYNE.md, ordered by importance as follows.\n\n**1. The 9 TODOs in the main text (must be done by you personally)**\n\n| # | Location | What to do | About how long |\n|---|---|---|---|\n| 1 | Author info | Fill in school, city (the PDF currently shows `[city]`) and email. The supplementary file also has a `[city]` | 1 minute |\n| 2 | Section 3.1 NIRVANA | Open arXiv:2604.07344; if it describes recruitment, informed consent and compensation, add a sentence | 10 minutes |\n| 3 | Section 3.1 IRB | If you got an IRB exemption determination, add a sentence; if not, delete this TODO | 1 minute |\n| 4 | Section 3.4 method citations | Methods like Cohen's κ, Spearman, permutation tests, clustering and silhouette scores currently have no citations. The critic thinks this item would block submission | see below |\n| 5 | Section 3.2 | Confirm who wrote codebook v1.0 | 1 minute |\n| 6 | Section 5 Barriers | Every \"What I learned\" was written by an agent. You need to rewrite them in your own words, and also change the long version in the supplementary file | 20 minutes |\n| 7 | AI statement | State which content you personally reviewed, and when: M2, this paper, the full read-through | Write it after you finish the read-through |\n| 8 | AI statement | State whether AI was used for the proposal and M1, and whether ChatGPT, Grammarly or editor autocomplete was used | 2 minutes |\n| 9 | AI statement | After the chat logs are exported to PDF, confirm that sentence still holds | After exporting |\n\nI can do item 4: add these classic references and verify each one. That's what the button is asking about.\n\n**2. Things you need to decide**\n\n- **Full read-through**: the assignment requires you to do it yourself, and it hasn't been done yet.\n- **M2 feedback**: M2 has been submitted, but no feedback has come back yet. You're meeting the instructor tomorrow (11/24) and can ask two things: what conceptual analysis means, and whether the paper's interpretation of the success criterion counts.\n- **Blind-coding 20 windows**: optional. This is the only human check; if you do it, the paper needs to change accordingly.\n- **Supplementary materials**, three things for you to decide:\n  - How to give the raw conversation logs to the instructor\n  - Whether to put the evidence that's only on this machine into the repo\n  - Whether the repo stays public\n- **Give the instructor and TA repo access**\n- **Small things**, three of them:\n  - Whether to add \"May\" to the title\n  - Whether to make the comma style in lists consistent\n  - The \"to save two hours\" deleted from Barriers: if it's true, it can be added back\n\n**3. Deadline**\n\n8 p.m. on December 7. The easiest order: first do items 1, 3, 5 and 8, about 5 minutes; then rewrite item 6; then read through the full paper and write item 7 after you finish; finally wait for feedback.\n\nThe Padmakumar item in TODO_WAYNE has already been fixed; I removed it from the list and pushed."
+ }
+]

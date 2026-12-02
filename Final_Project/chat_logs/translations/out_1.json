@@ -1,0 +1,106 @@
+[
+ {
+  "id": 13,
+  "en": "Both sessions have started running: Bet 1: data and Bet 2: literature. I'll let you know when they finish or get stuck. Once the data report is back, you'll be at your first checkpoint (C1)."
+ },
+ {
+  "id": 14,
+  "en": "Bet 1 is stuck on ScholaWrite and needs a decision from you: on Hugging Face this dataset requires logging in and accepting the terms before you can download it (right now it returns 401). You have to do this step yourself; the agent will not log in or accept terms on your behalf.\n\nMy suggestion is to **skip the raw data for now and check the 15 labels using only the paper and the public content on GitHub**. In the plan, ScholaWrite was only ever meant for checking the vocabulary, not for baseline analysis. The cost is that the fields can't be confirmed against actual data, and the report will mark this as a partial check.\n\nIf you later want to use it for baseline analysis, there's still time to apply. To apply, you'd log in yourself, accept the terms, and then provide a local copy or a token. NIRVANA and WildChat are not affected and are still running."
+ },
+ {
+  "id": 16,
+  "en": "I've passed this on to Bet 1. It will finish the NIRVANA and WildChat checks first and mark ScholaWrite as waiting for access.\n\nOn your side there are two steps:\n\n1. Log in to Hugging Face, open the [dataset page](https://huggingface.co/datasets/minnesotanlp/scholawrite), and accept the terms.\n2. Log in from your own terminal and paste the token when prompted:\n\n```bash\nhf auth login\n```\n\nIf it says `hf` can't be found, install it first:\n\n```bash\npip install -U huggingface_hub\n```\n\nDon't paste the token into the chat, and don't put it in any project file, because this repo is public. After you log in, the agent will download directly using the credentials saved on this machine.\n\nScholaWrite is only used for checking the vocabulary, so there's no rush; it won't block the pilot that comes after."
+ },
+ {
+  "id": 18,
+  "en": "I've passed this on to Bet 1. It will download ScholaWrite using your login on this machine and only check the fields and the 15 labels. I'll tell you once the download or the critic check has a result; so far the critic check has not passed."
+ },
+ {
+  "id": 19,
+  "en": "Both sessions are still waiting on results from their critics, so neither has been accepted yet, and I don't have any new progress for you to deal with for now. Bet 1 has finished fixing the first round of issues, ScholaWrite has also been checked against actual data, and a second critic is re-reviewing. Bet 2's critic is re-checking the citations, the sampled claims, the comparison table, and one re-run search."
+ },
+ {
+  "id": 20,
+  "en": "No results yet: Bet 1's second critic is still re-reviewing, and the 21 changes Bet 2's critic asked for have all been made and are being checked by a new reviewer."
+ },
+ {
+  "id": 21,
+  "en": "Both sessions have reported that they're done. I'll check their output myself first, then report to you."
+ },
+ {
+  "id": 22,
+  "en": "**We're at C1: the data is sufficient, and we can move to the next step.** The literature part has one conclusion that needs your decision: the line in the proposal that \"the framework can distinguish cases existing frameworks can't\" doesn't hold up yet.\n\nOriginal reports: data report, literature report.\n\n## Data (Bet 1, accepted)\n\n| Item | What Milestone 1 said | Rebuilt result |\n|---|---|---|\n| NIRVANA window | 347 | **347** |\n| Students with windows | 77 in the dataset | **71**, the other 6 never used ChatGPT |\n| Windows with editor logs | none | 204, of which 109 can be clearly matched to that reply |\n| WildChat clear + possible | 42 + 40 | 41 + 69 (new sample + new prompt, LLM judgment only, not checked by a human) |\n| ScholaWrite labels | 15 | 15, confirmed against actual data |\n\nThe 100-window sample has been chosen (NIRVANA 70 + WildChat 30), and the 20-window gold set is a subset of it. I also spot-checked the window count, the number of students, and coverage, and confirmed the gold set contains no AI labels.\n\n**There's one point in the Bet 1 report I need to correct:** it says \"77 should be changed to 71\", but this isn't an error. The original Milestone 1 text says \"from a dataset of 77 students\"; it was just my brief to it that paraphrased this inaccurately. Milestone 2 only needs to add \"71 of 77 used ChatGPT\".\n\n## Literature (Bet 2, not formally accepted)\n\n- **Citations:** All 24 records really exist, with only one wrong attribution: the Harvard page in the codebook should be the Writing Program. This one isn't in the references of the proposal or Milestone 1.\n- **Search:** 713 papers screened, 310 included, 107 of them core. κ between the two screening models is 0.71.\n- **Not re-checked:** The last round of review judged it not passing, because of three small issues. They've been fixed, but not re-checked.\n\n## What you need to decide (if you don't reply, the default applies)\n\n1. **How to interpret RQ1 and the success criteria:**\n   - **Problem:** The literature doesn't use \"offloading\" consistently; PAUSE and Maier use it to mean substitution itself. Surrender is defined as a lack of thinking, which can't be seen from the logs.\n   - **Default:** Classify windows into observable risk patterns, keep offloading and surrender only at the interpretation level, and state in Milestone 2 that the success criteria were adjusted. This also matches the approach you described to the professor.\n2. **How to write the contribution:**\n   - **Problem:** Of the 11 case comparisons, only 3 are ones our framework alone judges as distinguishable. NIRVANA's own metrics can already handle 2 of them, and the 3rd hasn't been tested yet.\n   - **Default:** Write it honestly, don't claim novelty, and cite the existing similar work. This course doesn't require novelty anyway.\n3. **Sample ratio:** Default NIRVANA 70 + WildChat 30.\n\n## Things only you can do (no rush)\n\n- **Confirm the conceptual analysis:** Send the professor the question at the start of conceptual_analysis.md. Bet 2's judgment is that the professor more likely wants you to pin down the concepts with boundary cases, not follow Jabareen's full method.\n- **Run Google Scholar manually:** protocol.md has 11 search queries. The professor specifically asked for Google Scholar, but its robots.txt doesn't allow automated queries, so the agent didn't run any of them; this time it used OpenAlex and arXiv.\n- **Get the full text:** Get Hornbæk & Oulasvirta 2017 through the library; so far only the abstract has been read.\n- **Spot-check the literature screening:** Nobody has looked at it yet.\n- **One extra step at C3:** When you label the 6 WildChat windows, also judge whether they're really research writing. This is currently the only human check on the WildChat filtering.\n\n## What I took care of along the way\n\n- Added the files containing dataset text to `.git/info/exclude`, because the repo is public.\n- Deleted the completed `literature-base` idea.\n- Fixed the paraphrased line in the brief.\n\nWe're about a day ahead of schedule. I won't start Bet 3 before you're ready; once it starts, its pilot won't touch these 20 gold windows, so you can label them blind."
+ },
+ {
+  "id": 24,
+  "en": "**Starting Bet 3: Codebook pilot and freezing v1.1**\n\nThe new session will try v1.0 on windows outside gold and sample, trim the labels, freeze v1.1, and generate the blind labeling sheet for your C3."
+ },
+ {
+  "id": 25,
+  "en": "Bet 3 has started. When it's done I'll check the results first, then tell you what to look at for C2; the C3 blind labeling sheet will be prepared at the same time."
+ },
+ {
+  "id": 26,
+  "en": "Bet 3 is still in progress: the first pilot coding round drew 40 windows (NIRVANA 28, WildChat 12), none overlapping with sample or gold, and the two coders are labeling them. The Harvard citation has been confirmed on the web page; it should be Writing Program."
+ },
+ {
+  "id": 27,
+  "en": "Bet 3 isn't finished yet: coder B is done labeling, coder A is still labeling, and agreement will only be computed after A finishes."
+ },
+ {
+  "id": 28,
+  "en": "Bet 3 has moved on to the second pilot coding round and hasn't frozen v1.1 yet. The blinding check now passes: the pilot windows overlap the held-out data by at most about 80 characters. This threshold was set only after looking at the data, and the report will say so."
+ },
+ {
+  "id": 29,
+  "en": "Bet 3's second round isn't finished yet: coder B is done labeling, coder A is still labeling."
+ },
+ {
+  "id": 30,
+  "en": "Agreement in Bet 3's second round went up clearly: on the later windows, κ for `decision` rose from 0.38 to 0.73 and for `verification` from 0.38 to 0.72, but this is only agreement between two AI coders and doesn't count as validation. `V2`, `V4`, and `V5` weren't used at all in the first two rounds, so a third round is running (30 new windows plus 12 constructed cases, reported separately) to test these rules."
+ },
+ {
+  "id": 31,
+  "en": "Bet 3's third round isn't finished yet: coder B is done labeling, coder A is still labeling."
+ },
+ {
+  "id": 32,
+  "en": "Bet 3 has written v1.1, the C3 blind labeling sheet, and the report, but the gate hasn't passed yet: the critic is recomputing the numbers and checking the results, so don't start C2 and C3 yet."
+ },
+ {
+  "id": 33,
+  "en": "Bet 3 has finished the changes from the critic's feedback and is now running a fourth pilot coding round with the final text. The report will be wrapped up once this round is labeled; C2 and C3 still need to wait a bit."
+ },
+ {
+  "id": 34,
+  "en": "Bet 3's fourth round isn't finished yet: coder B is done labeling, coder A is still labeling."
+ },
+ {
+  "id": 35,
+  "en": "Bet 3's gate still hasn't passed: the first critic judged it not passing and pointed out 6 blocking issues. These have been fixed, the final text has been piloted again on 22 new windows, and the session reports the results are stable; a second critic is re-reviewing."
+ },
+ {
+  "id": 36,
+  "en": "*[Pasted text:]*\n\n> \"Do a \"double replay\" at each stage. One kind is the original short text and general data, used to preserve language, knowledge, and short-context ability; the other kind is \"old tasks with the length increased\": put short tasks the model already knows how to do into a context of the current length, insert relevant information and distractors at different positions, and check whether the same ability still holds in the longer window. The general data should ideally come from the base model's original pretraining set; when that can't be obtained, open-source pretraining corpora such as FineWeb-2 can be used instead.\"\n>\n> Excerpt From\n> Deep Understanding of AI Agents: Design Principles and Engineering Practice\n> Li Bojie\n\n\n\nwhat does this mean"
+ },
+ {
+  "id": 38,
+  "en": "how's it going"
+ },
+ {
+  "id": 39,
+  "en": "**Bet 3 is done and v1.1 is frozen, about two days ahead of schedule; now it's your turn to do C2 and C3.** Bet 4 hasn't started yet.\n\n**First I need to own up to a mistake:** earlier, when relaying progress, I told you that `V2`, `V4`, and `V5` weren't used in the first two rounds. Bet 3 deliberately held this kind of frequency information back until after C3, because it could influence how you label `V` codes. At C3, please label only from what you see in the window, and Milestone 2 should also disclose this. Until you've saved the labeling sheet, don't open `REPORT_AFTER_C3.md`, and don't ask me about these frequencies.\n\n## Results\n\nThe fourth round is the result for the final text, with only 22 windows, and it's only agreement between two AI coders, **not validation**:\n\n| Field | Round 1 κ (v1.0, 40 windows) | Round 4 κ (v1.1, 22 windows) | 95% CI |\n|---|---|---|---|\n| `decision` | 0.42 | 0.78 | 0.51–1.0 |\n| `verification` | 0.62 | 1.0 | 1.0–1.0 |\n| `uptake` | 0.90 | 0.94 | 0.77–1.0 |\n\nThese numbers may be optimistic, because the rules were revised by looking at these two coders' disagreements. C3 is the first time someone new uses v1.1, and the results may be lower.\n\n- **Gate:** The critics in the first two rounds judged it not passing, with 6 and 3 blocking issues respectively; the third round passed. After that some small issues were fixed without a critic re-check.\n- **What I checked:** The blinding script passes, the 20-row labeling sheet matches the gold set one to one, the sheet is blank, and no AI labels can be found by searching the page. κ was recomputed by the critic; I didn't compute it again myself.\n- **git:** No commit; the C3 labeling sheet and the page are both excluded from git.\n\n## C2: 5 items to confirm (about 15 minutes)\n\nDetails are in REPORT.md. Read only that one; `decisions.tsv` should wait until after C3.\n\n| # | What to confirm | Default |\n|---|---|---|\n| 1 | Drop `D5` and `V5`, add `U8_MOVED_ON` | Accept |\n| 2 | Polishing the author's own ideas counts as `D1`, not `D0` | Accept |\n| 3 | `process` is derived by script and no longer coded by hand | Accept |\n| 4 | Don't judge offloading or surrender window by window; this is the default (c) you accepted at C1 | Accept |\n| 5 | C3 takes 1.5–2 hours, not the 1 hour in the original plan (can be done in two sittings) | Accept |\n\n## C3: blind-label the 20 gold windows\n\nFollow C3_INSTRUCTIONS.md: first read sections 1–8 of the codebook, then fill in `c3_gold_sheet.csv` while looking at `c3_gold_windows.html`.\n\nThe labeling sheet isn't in git, so after saving it please save a backup copy, then let me know.\n\n## The book excerpt you asked about earlier\n\nThis passage is about how to keep a model from losing old abilities when you train it in stages to extend its context length; it has nothing to do with our project. \"Replay\" means continuing to mix old data into each new stage, in two kinds:\n\n| Replay type | Content | Purpose |\n|---|---|---|\n| Original short text and general data | The base model's pretraining data; if you can't get it, open-source corpora like FineWeb-2 | Keep language, knowledge, and short-context ability |\n| Old tasks made longer | Put short tasks the model can do into a context of the current length, inserting relevant information and distractors at different positions | Check whether this ability still holds in a long window |\n\nFor example, say the model can already answer questions about a short passage. Hide that passage at the beginning, middle, or end of a long document, put some similar distracting content around it, and see whether it still answers correctly. If you only train on the new long-text tasks, the model may regress, and the short tasks on their own can't tell you whether it still works in a long window."
+ },
+ {
+  "id": 41,
+  "en": "C2 passed, and all 5 items are recorded. In PACING.md, the time for C3 has been changed to 1.5–2 hours, and I also noted that Milestone 2 needs to disclose that I revealed the `V` code frequencies earlier.\n\n**Next step is your C3:** blind-label the 20 windows following C3_INSTRUCTIONS.md; you can do it in two sittings. After saving, save a backup copy, then tell me \"sheet saved\".\n\nBet 4 will start after you've saved, so that if C3 exposes problems in the codebook, the AI coders don't have to relabel. In the plan C3 is on November 8, so there's still enough time."
+ },
+ {
+  "id": 42,
+  "en": "have an agent do the blind labeling, use a fable5.1 agent.\n\nand also remember to commit often"
+ },
+ {
+  "id": 43,
+  "en": "The Fable 5.1 agent has started blind-labeling the 20 gold windows; no results yet. It can only see v1.1, the C3 instructions, and the window page, and it writes its results to a separate file; `c3_gold_sheet.csv` stays blank.\n\n**The cost of this change:**\n- **There's no human validation left in the project.** The gold set used to be the only human check; now it's just an agreement check with a third AI, and Milestone 2 can't describe it as human or gold standard validation.\n- **This has to be disclosed clearly.** The proposal says \"I remain the primary coder\", so Milestone 2 has to explain that no human took part in the coding.\n- **The WildChat filtering no longer has a human check either.** Those 6 windows were the only human check; now they're also judged by the agent.\n\nThe plan has been changed to this, and `c3_gold_sheet.csv` is kept. If you want to add some human spot-checks later, you can do that anytime.\n\n**Commit status:**\n- **Committed:** 5 commits, all on the new local branch `final-project`; from now on I'll commit at each step.\n- **Not pushed:** I thought the repo had no commits, but it was only that the local `main` was empty; `origin/main` already has 2 reflection commits. The new branch was created from it, and your files are unchanged.\n- **Excluded:** Raw data, window text, and the reflections are not in any new commit. I also scanned the files in these commits with a script and found no long text overlapping with the windows.\n\nAfter it finishes labeling, I'll check the results first, then commit, and then tell you the results."
+ }
+]
