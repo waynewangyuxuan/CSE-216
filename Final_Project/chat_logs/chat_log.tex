@@ -1,0 +1,543 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,top=0.6in,bottom=0.65in,left=0.7in,right=0.7in,footskip=0.3in]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setmainfont{Helvetica Neue}[BoldFont={Helvetica Neue Bold},ItalicFont={Helvetica Neue Italic}]
+\setmonofont{Menlo}[Scale=0.85]
+\setCJKmainfont{PingFang SC}[BoldFont={PingFang SC Semibold}]
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs,tabularx,enumitem,xcolor,colortbl,array,titlesec,fancyhdr}
+\usepackage{tikz,needspace}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{1D2433}
+\definecolor{muted}{HTML}{5B6475}
+\definecolor{accent}{HTML}{2563EB}
+\definecolor{accentbg}{HTML}{EEF3FE}
+\definecolor{aibar}{HTML}{9AA3B2}
+\definecolor{aibg}{HTML}{F6F7F9}
+\definecolor{amber}{HTML}{D97706}
+\definecolor{amberbg}{HTML}{FEF6E7}
+\definecolor{line}{HTML}{E3E6EC}
+\color{ink}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\setlist{nosep,leftmargin=1.2em,topsep=1pt}
+\linespread{1.06}
+\renewcommand{\arraystretch}{1.18}
+
+\titleformat{\section}{\large\bfseries\color{ink}}{\colorbox{accent}{\color{white}\,\thesection\,}}{0.5em}{}[\vspace{-2pt}{\color{line}\rule{\linewidth}{0.6pt}}]
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titleformat{\subsection}{\normalsize\bfseries\color{accent}}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{7pt}{2pt}
+
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\scriptsize\color{muted} Chat log excerpts \textperiodcentered{} Offloading or Surrendering? \textperiodcentered{} CSE 216 / COGS 230}
+\fancyfoot[R]{\scriptsize\color{muted}\thepage}
+
+\newtcolorbox{me}[1]{enhanced,breakable,frame hidden,colback=accentbg,arc=2pt,
+  borderline west={2.6pt}{0pt}{accent},before={\par\needspace{7\baselineskip}\vspace{5pt}},left=8pt,right=7pt,top=4pt,bottom=4pt,before skip=5pt,after skip=4pt,
+  fontupper=\fontsize{9.5}{12.4}\selectfont,
+  before upper={\setlength{\parskip}{3pt}{\scriptsize\bfseries\color{accent}ME\hfill\normalfont\color{muted}#1}\par\vspace{1pt}}}
+\newtcolorbox{ai}{enhanced,breakable,frame hidden,colback=aibg,arc=2pt,
+  borderline west={2.6pt}{0pt}{aibar},left=8pt,right=7pt,top=4pt,bottom=4pt,before skip=4pt,after skip=5pt,fontupper=\small,
+  before upper={\setlength{\parskip}{3pt}{\scriptsize\bfseries\color{muted}CLAUDE\hfill\normalfont\itshape translated from Chinese, condensed}\par\vspace{1pt}}}
+\newtcolorbox{note}{enhanced,breakable,frame hidden,colback=amberbg,arc=2pt,
+  borderline west={2.6pt}{0pt}{amber},left=8pt,right=7pt,top=4pt,bottom=4pt,before skip=4pt,after skip=6pt,fontupper=\small,
+  before upper={\setlength{\parskip}{3pt}{\scriptsize\bfseries\color{amber}WHY IT MATTERED}\par\vspace{1pt}}}
+\newcommand{\en}[1]{\par\vspace{1.5pt}{\small\itshape\color{accent!70!black}#1}}
+\newcommand{\q}[1]{{\color{muted}\textgreater{} #1}}
+\newcommand{\cut}{{\color{muted}[\dots]}}
+\newcommand{\tg}[1]{\texttt{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\tbl}{\footnotesize\setlength{\tabcolsep}{4pt}}
+
+\begin{document}
+\fontsize{9.5}{12.4}\selectfont
+
+\begin{tcolorbox}[enhanced,frame hidden,colback=ink,arc=3pt,left=12pt,right=12pt,top=10pt,bottom=10pt]
+{\color{white}\LARGE\bfseries How I Directed AI Agents to Code and Analyze the Data}\par\vspace{3pt}
+{\color{white!80!ink}\small Chat log excerpts \textperiodcentered{} Wayne Wang \textperiodcentered{} CSE 216 / COGS 230 Final Project ``Offloading or Surrendering?'' \textperiodcentered{} Claude Code (Claude Opus 5.5), Nov 6--24, 2026}
+\end{tcolorbox}
+
+\vspace{2pt}
+\newcommand{\stat}[2]{\begin{tcolorbox}[enhanced,frame hidden,colback=aibg,arc=2pt,width=0.19\linewidth,left=5pt,right=5pt,top=4pt,bottom=4pt,nobeforeafter,halign=center]{\Large\bfseries\color{accent}#1}\par{\scriptsize\color{muted}#2}\end{tcolorbox}}
+\noindent\stat{1 + 9}{main + bet sessions}\hfill\stat{102}{subagents run}\hfill\stat{528}{windows coded}\hfill\stat{106}{complete sessions}\hfill\stat{4}{theses in the paper}
+
+\vspace{6pt}
+\begin{minipage}[t]{0.47\linewidth}
+\textbf{How the work was organized.} I talked with one \textbf{main session}. From it I started nine \textbf{bet sessions}, one per task, each with a goal and a stop rule. Each bet ran its own subagents: two blind coders on different models, an adjudicator, and a critic that had to pass the work before I saw it. The labelling and analysis were done by AI agents under my direction. My job was to set direction, decide at checkpoints, and question the reasoning.
+
+\textbf{How this log was edited.} The main session alone is over 3,000 lines, mostly tool calls and progress pings. I kept my own messages \textbf{verbatim} (in the Chinese I wrote them, typos included) with my English translation, and the parts of Claude's replies needed to follow them, \textbf{translated and condensed}; \cut{} marks cuts. Times are Pacific. Section 4 is the core.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.5\linewidth}\vspace{0pt}
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  b/.style={rounded corners=2pt,draw=none,fill=#1,text=white,align=center,inner sep=3pt,minimum height=6mm},
+  l/.style={rounded corners=2pt,draw=line,fill=white,align=center,inner sep=2.5pt,text=ink}]
+\node[b=accent,minimum width=17mm] (me) {Me\\[-1pt]\tiny direction, checkpoints};
+\node[b=ink,right=5mm of me,minimum width=20mm] (main) {Main session\\[-1pt]\tiny plans, verifies, reports};
+\node[l,below=5mm of main,minimum width=56mm,xshift=-10mm] (bets) {\textbf{Bet sessions}\quad 1 data \textperiodcentered{} 2 literature \textperiodcentered{} 3 codebook\\ 4 coding \textperiodcentered{} 5 inference rules \textperiodcentered{} 6 all NIRVANA\\ 7 WildChat at scale \textperiodcentered{} 8/10 analysis \textperiodcentered{} 11 paper};
+\node[b=aibar,below=5mm of bets,xshift=-19mm,minimum width=15mm] (a) {Coder A\\[-1pt]\tiny Opus};
+\node[b=aibar,right=2mm of a,minimum width=15mm] (bb) {Coder B\\[-1pt]\tiny Sonnet};
+\node[b=aibar,right=2mm of bb,minimum width=15mm] (adj) {Adjudicator};
+\node[b=amber,right=2mm of adj,minimum width=13mm] (cr) {Critic\\[-1pt]\tiny gate};
+\draw[-{Stealth[length=2mm]},accent,thick] (me) -- (main);
+\draw[-{Stealth[length=2mm]},muted] (main.south) -- ++(0,-2.5mm) -| (bets.north);
+\foreach \n in {a,bb,adj,cr} \draw[-{Stealth[length=2mm]},muted] (bets.south) -- ++(0,-2mm) -| (\n.north);
+\end{tikzpicture}
+
+\vspace{4pt}
+\par\vspace{1pt}{\tbl\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Date} & \textbf{What happened}\\\midrule
+Nov 6 & Agent-led plan; Bets 1--2 (data, literature) in parallel\\
+Nov 6--7 & Codebook v1.1 frozen; blind coding delegated; Bet 4 codes 100 windows\\
+\rowcolor{accentbg} Nov 7, 1 am & \textbf{I redirect the framework} (Section 4); Bets 5--7 launch\\
+Nov 7 & Rules frozen; 528 windows; analysis; I push for theses\\
+Nov 8--23 & Final paper: visuals, 11-page body, edits\\\bottomrule
+\end{tabularx}}
+\end{minipage}
+
+% =========================================================
+\needspace{12\baselineskip}
+\section{Setting up the way of working (Nov 6)}
+
+\begin{me}{Nov 6, 2:26 pm}
+okay，如果我们这样，我们准备把主要的工作都handoff 给AI，然后的话，我人来做minimum 的intervention/checkpoint review，你这个做的偏向autoresearch呢。
+
+然后我们是不是可以把这几个拆成几个不同的bet，不同的agent 感不同的事情。
+
+你重新来plan一下，尽可能从一个agentic的角度来。
+\en{Let's hand most of the work to AI, and I'll do minimal intervention and checkpoint review, so it leans toward autoresearch. Can we split this into separate bets, with different agents doing different things? Re-plan from as agentic an angle as possible.}
+\end{me}
+\begin{ai}
+I changed the plan to agent-led: 6 bets, and you only review 4 checkpoints, about 2 hours before Milestone 2 (estimate).
+
+{\tbl\begin{tabularx}{\linewidth}{@{}lYYl@{}}
+\toprule
+Bet & What the agent does & Automatic acceptance & When\\\midrule
+1 Data & Pull datasets, rebuild windows, pick sample and gold set & Re-run matches; 20 random windows traced to raw data & now, parallel\\
+2 Literature & Reproducible search, related work, framework comparison & Every citation confirmed to exist; full search log & now, parallel\\
+3 Codebook & Pilot on real windows, trim labels, freeze v1.1 & Every label used or justified & after Bet 1\\
+4 Coding & Two coders label separately, adjudicate, compute agreement & Coders cannot see each other; script re-runs & after Bet 3\\
+5 Analysis + M2 & Distributions, transitions, patterns, M2 draft & Every claim traced to a file; a skeptic agent rebuts & after Bet 4\\\bottomrule
+\end{tabularx}}
+
+Before each bet is handed in, a critic agent that did not do the work checks it. \cut{} \textbf{Your checkpoints:} C1 confirm data (5 min), C2 skim v1.1 labels (15 min), C3 blind-code 20 windows yourself before seeing any AI label (about 1 h), C4 read M2 until you can defend it. \textbf{I suggest not skipping C3}: agreement between two models only shows they agree; they may share the same bias. These 20 are the only human check in the project.
+\end{ai}
+
+I accepted (``Accept and start''), and Bets 1 and 2 ran as separate sessions in parallel. At checkpoint C1 Claude reported the data was usable (347 NIRVANA windows from 71 students rebuilt, matching Milestone 1) and proposed defaults. One of them matters later:
+
+\begin{ai}
+\textbf{How to read RQ1 and the success criterion.} \textit{Problem:} ``offloading'' is used inconsistently in the literature, and surrender is defined as an absence of thinking, which logs cannot show. \textit{Default:} assign windows to observable risk patterns; offloading and surrender stay only in the interpretation layer; state in Milestone 2 that the success criterion was adjusted.
+\end{ai}
+
+I accepted the defaults without reading this one closely enough. Section 4 is where I caught what it had done to the project.
+
+\needspace{12\baselineskip}
+\section{Delegating the blind coding (Nov 6, 11:24 pm)}
+
+\begin{me}{Nov 6, 11:24 pm}
+你让agent 来做盲标吧，用fable5.1的agent。
+
+然后的话你记得commit often 啊
+\en{Have an agent do the blind coding, a Fable 5.1 agent. And remember to commit often.}
+\end{me}
+\begin{ai}
+The Fable 5.1 agent has started blind-coding the 20 gold windows. It can only see v1.1, the C3 instructions and the window pages; the human sheet stays blank. \textbf{The cost of this change:}
+\begin{itemize}
+\item \textbf{The project no longer has human validation.} The gold set is now only a third AI's consistency check; Milestone 2 cannot call it human or gold-standard validation.
+\item \textbf{It must be disclosed.} The proposal says ``I remain the primary coder''; Milestone 2 has to state that no human coded anything.
+\item \textbf{WildChat screening also loses its only human check.}
+\end{itemize}
+\cut{} \textbf{Done:} 20/20 rows, validator 0 issues; confidence HIGH 7, MEDIUM 12, LOW 1. I checked its read log: it opened nothing outside the allowed files. Three things to watch: the agent judged 2 of 6 WildChat windows not research writing; one row contradicts itself; 31 text fields in the gold page were truncated.
+\end{ai}
+
+I made this trade on purpose: speed and scale in exchange for a clearly stated limitation. The final paper reports all agreement as AI-to-AI, and that no human coded any window.
+
+\needspace{12\baselineskip}
+\section{Batch coding, and asking whether the data was enough (Nov 7, 12:04--12:59 am)}
+
+``Start Bet 4'' launched the main coding run. The bet session split 100 windows into 5 batches per coder and ran them as background subagents. Each coder subagent received only a brief and a batch file, for example:
+\begin{tcolorbox}[enhanced,frame hidden,colback=aibg,arc=2pt,left=8pt,top=3pt,bottom=3pt,fontupper=\ttfamily\footnotesize,before skip=3pt,after skip=4pt]
+Follow the brief at coding/coder\_brief.md exactly.\\
+Your batch list: coding/blind/lists/batch\_0.txt\\
+Your labels file: coding/blind/coder\_a/batch\_0.jsonl\\
+Checker, run when done: check\_labels.py ../blind/coder\_a/batch\_0.jsonl 0\\
+Do your own coding directly; do not spawn agents.
+\end{tcolorbox}
+
+\begin{ai}
+\textbf{Bet 4 done: all 100 windows coded; the gate passed on the second check.} All results are AI-to-AI agreement; nobody checked them, and agreement does not show the labels are right. I recomputed $\kappa$, label counts and the source of each final label from the saved files; they match.
+
+{\tbl\begin{tabularx}{\linewidth}{@{}lccY@{}}
+\toprule
+Field & A vs B ($n$=100) & 95\% CI (by session) & Fable vs final ($n$=20)\\\midrule
+\tg{decision} & 0.94 & 0.88--0.99 & 0.84\\
+\tg{verification} & 0.82 & 0.63--0.97 & 1.0\\
+\tg{uptake} & 0.92 & 0.86--0.98 & 0.81\\\bottomrule
+\end{tabularx}}
+
+31 windows had disagreements (39 fields). The adjudicator sided with A 25 times, B 13 times, 1 unresolved; it runs on the same model as A, so it may favor A. \textbf{Biggest finding for M2:} almost no visible checking: \tg{V0} 78, \tg{V1} 13, \tg{V2}--\tg{V4} zero.
+
+\textbf{Candidate patterns} (from coder notes, not yet checked against raw windows):
+\par\vspace{1pt}{\tbl\begin{tabularx}{\linewidth}{@{}lYl@{}}
+\toprule
+Pattern & What the log shows & Codes (n)\\\midrule
+Surface-only iteration & AI writes the essay; writer only asks for longer / fancier / younger tone & \tg{D2 V1 U4} (9)\\
+Paste whole, unchanged & New AI text goes in as-is, then the next request & \tg{D4 V0 U1} (4)\\
+Paste, then rewrite & Writer takes a part, or changes stance, deletes, adds own view & \tg{D3 V0 U3} (4)\\
+Ask, then write yourself & Asks for a view or angle, then types own sentences & \tg{D2 V0 U7} (9)\\
+Ask, then drop it & Next turn goes elsewhere; no trace of the reply & \tg{D2 V0 U8} (15)\\\bottomrule
+\end{tabularx}}
+\end{ai}
+
+\begin{me}{Nov 7, 12:55 am}
+就是我们的data 够吗，我们标注了多少data，然后我们还有多少准备标
+\en{Is our data enough? How much have we labelled, and how much more do we plan to label?}
+\end{me}
+\begin{ai}
+\textbf{100 windows formally coded; no plan to code more; 1,580 uncoded, but the ones worth coding are mainly NIRVANA's 200.}
+
+{\tbl\begin{tabularx}{\linewidth}{@{}Yccc@{}}
+\toprule
+ & NIRVANA & WildChat & Total\\\midrule
+All windows & 347 & 1,475 & 1,822\\
+Formally coded & \textbf{70} (26 sessions) & \textbf{30} (11 sessions) & \textbf{100}\\
+Used by pilot (different rules) & 77 & 65 & 142\\
+Not coded & 200 & 1,380 & 1,580\\\bottomrule
+\end{tabularx}}
+
+\textbf{Enough for:} common patterns and case narratives; showing the method works. \textbf{Barely:} comparing NIRVANA with WildChat. \textbf{Unsure:} within-session transitions (the sample may not be contiguous). \textbf{Not enough:} rare behaviors like \tg{V2}--\tg{V4}; population rates. \textbf{I suggest not coding more at random before Milestone 2.} More coding will not fix the core problem: \textbf{logs cannot show surrender}, and there is no human validation.
+\end{ai}
+
+\begin{me}{Nov 7, 12:59 am}
+其实有对话也可以了。wildchat 里面你可以做一些筛选，是academic 的可以筛选出来，你觉得呢。
+\en{Actually, having just the conversations is fine. You could filter WildChat and pull out the academic ones, what do you think?}
+\end{me}
+\begin{ai}
+\textbf{I agree, and suggest doing it before Bet 5.} NIRVANA is timed essays; WildChat is our only data with research writing. \cut{} Current screen problems: the 296-conversation pool needed both keywords and an LLM pass, so texts without keywords are missed; the LLM read only the first 3 user turns; Fable judged 2 of 6 ``clear'' windows not research writing. \textbf{Proposal:} (1) fix criteria first: \tg{RESEARCH} vs \tg{ACADEMIC\_OTHER}, \textbf{reported separately}; (2) screen in two steps: random draw, LLM rough pass, then a second agent reads the full window; (3) keep only windows with a follow-up turn; (4) add about 70 windows, max 3 per conversation. \textbf{Risk:} no guarantee of finding ``checking'' behavior; all 25 WildChat windows with a follow-up are \tg{V0}.
+\end{ai}
+
+% =========================================================
+\needspace{12\baselineskip}
+\section{The turning point: rebuilding the framework (Nov 7, 1:03--1:21 am)}
+
+In about twenty minutes I answered Claude's plan line by line. This exchange changed what the project was for: from ``describe behavior, make no judgment'' back to the research question I had proposed, which links observable behavior to likely offloading or surrender.
+
+\needspace{10\baselineskip}
+\subsection{``What does `logs cannot show surrender' mean?''}
+\begin{me}{Nov 7, 1:03 am}
+\q{日志看不到 surrender}
+
+啥叫做看不到surrender？\\
+我理解我们是我们虽然不能 100\% 确认这个人就是在 offload，但可以明确知道什么样的 activity 有很大概率属于 offloading。只要识别出这类行为，就能判断大概率是在 offloading。
+
+这也是我们的codebook，或者说literature review的意义，把行为，或者说现象，和后面的心理/认知活动给connect在一起。
+\en{What do you mean, ``can't see surrender''? My understanding is: we can't be 100\% sure this person is offloading, but we can clearly know which activities very likely are offloading. Once we identify those behaviors, we can judge it is likely offloading. That is the point of our codebook, or of the literature review: to connect behavior, the observable phenomenon, to the mental and cognitive activity behind it.}
+
+\medskip
+\q{先写死标准再筛选}\quad 也可以包含任何的长文本写作，比较formal 的长文本写作。
+\en{It can also include any long-form writing, fairly formal long-form writing.}
+
+\q{两类分开报告。Academic 能补充样本，但不能直接算 research writing。}\quad 不要分开报告，统一为writing activity
+\en{Don't report them separately; treat both as one writing activity.}
+
+\q{分两步筛选。}\quad sure，可以通过抽样，LLM阅读，然后我们知道什么关键词之类的， 再结合embedding来进行大批量筛选
+\en{Sure: sample, have an LLM read it, learn what the keywords are, then combine with embeddings to screen at scale.}
+
+\q{不保证找到“检查”行为}\quad 不要执着在这种事情上面。
+
+我更担心的是你把这个事情给做偏了你知道吧
+\en{Don't fixate on that kind of thing. What worries me more is that you've taken this in the wrong direction, you know?}
+\end{me}
+\begin{ai}
+\textbf{You're right, I went in the wrong direction.} ``Logs cannot show surrender'' overstated it. Logs cannot observe surrender directly, and cannot confirm what someone was thinking. But that does not mean we cannot infer it. \textbf{Linking behavior to likely cognitive states through the literature is exactly what this framework is for.} Your RQ1 is about the link between behavior patterns and offloading or surrender, and the success criterion says the framework ``assigns real interactions to these categories.''
+
+I went wrong by treating ``not 100\% certain'' as a conclusion and pushing it all the way to ``make no judgment.'' The C1 default and v1.1 section 9 came from that. That default was mine; it is now withdrawn, and Milestone 2 no longer needs to say the success criterion was reinterpreted.
+
+{\tbl\begin{tabularx}{\linewidth}{@{}lYl@{}}
+\toprule
+Layer & What it does & Status\\\midrule
+1. Behavior & Q1--Q5 coding & 100 done, no recoding\\
+2. Link & Literature: which behavior combinations point to which cognitive state, and why & \textbf{the missing core}\\
+3. Judgment & Each interaction: likely offloading, likely surrender, or undecidable, with evidence and strength & computed by rules from layer 2\\\bottomrule
+\end{tabularx}}
+
+\textbf{Layer 2, first draft} (literature support still to be checked one by one):
+\par\vspace{1pt}{\tbl\begin{tabularx}{\linewidth}{@{}YlY@{}}
+\toprule
+Behavior combination & Leaning & Reason\\\midrule
+No visible prior work; AI generates; pasted whole; no check or only surface edits & likely surrender & judgment and content both handed over\\
+AI proposes substance; writer adopts as-is; then only adjusts length and tone & likely surrender & only adjusting appearance\\
+Writer supplies content; AI only polishes, rewrites, spell-checks & likely offloading & execution handed over, judgment kept\\
+Writer substantially rewrites, or takes a part and adds own view & likely offloading & writer keeps the decision\\
+Asks, then moves on with no trace & undecidable & not enough evidence\\\bottomrule
+\end{tabularx}}
+
+\textbf{One thing I still insist on:} ``likely'' can only be stated as an inference the literature supports, not a numeric probability, since we have no data to calibrate it. The rules must be fixed before looking at results, so they cannot be tuned to the results. \textbf{Changed as you said:} formal long-form writing counts; one ``writing activity''; screening = sample $\rightarrow$ LLM labels $\rightarrow$ keywords $\rightarrow$ embeddings at scale $\rightarrow$ LLM review (with a random hold-out to estimate precision); ``checking'' is no longer a target.
+\end{ai}
+\begin{note}
+Claude had quietly turned a limit of the data (no direct view of cognition) into a decision to give up the research question, and I had accepted it at C1 as a ``default.'' Here I caught it and restored the purpose: the codebook exists to connect observable behavior to likely cognition. That became the inference layer (codebook v1.2) the whole paper rests on. I kept Claude's counterpoint: no fake probabilities, and rules frozen before seeing new labels. In the same message I also widened the data scope (any formal long-form writing) and set the screening method (LLM-labelled seeds, then keywords plus embeddings).
+\end{note}
+
+\needspace{10\baselineskip}
+\subsection{``So this needs to be a codebook? What should coding give us?''}
+\begin{me}{Nov 7, 1:09 am}
+\q{第 2 层的草稿}
+
+我理解所以就是需要做成codebook是不是呢。
+
+我们可以先过一下，你觉得我们通过codebook ，编码之后，应该得到的东西，是什么，在我们的这次校准后
+\en{So my understanding is this needs to be made into a codebook, right? Let's go through it first: what do you think we should get after coding with the codebook, after this calibration?}
+\end{me}
+\begin{ai}
+Yes. Layer 2 goes into the codebook as a new part: \textbf{rules for inferring cognitive leaning from behavior codes}, each with a literature basis. Q1--Q5 do not change, so call it v1.2; the 100 coded windows need no recoding.
+
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{1. One record per window}\\
+{\tbl\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Field & Example\\\midrule
+Behavior codes & \tg{F4 D4 V1 U2 NONE\_VISIBLE}\\
+Judgment & likely surrender\\
+Rule fired & no prior work + AI generates + whole paste + surface edits\\
+Evidence & sent only the prompt, pasted full text, changed a few words\\
+Strength & strong / medium / weak\\
+Alternative & writer may have thought elsewhere\\\bottomrule
+\end{tabularx}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{2. One trajectory per session}\\
+{\tbl\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Trajectory & Example\\\midrule
+Gradual handover & polish own paragraph $\rightarrow$ AI expands $\rightarrow$ AI writes conclusion (\tg{e70})\\
+Hand over throughout & AI writes whole essay, then only ``make it longer'' (\tg{e41})\\
+Stays in control & asks AI, then writes own text (\tg{e24})\\\bottomrule
+\end{tabularx}}
+
+\vspace{3pt}
+\textbf{3. A ``boundary map'' for the RQs}\\
+{\tbl\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+RQ1 & activity $\times$ what is handed over $\times$ leaning\\
+RQ2 & whether each kind of surrender is visible to the writer (analytic)\\
+RQ3 & observable signals that could trigger a reminder, with false-alarm risk\\\bottomrule
+\end{tabularx}}
+\end{minipage}
+
+\vspace{3pt}
+\textbf{``Calibration'' as three things:} (1) coverage: how many of the 100 windows get a judgment vs.\ ``undecidable''; (2) plausibility: an agent reads raw text for counterexamples; (3) no circularity: rules are written before results; any change is logged and re-tested on \textbf{fresh windows not used for calibration}. \textbf{Two questions for you:} judge at both window and session level? And is this what you meant by calibration?
+\end{ai}
+
+\needspace{10\baselineskip}
+\subsection{Defining the unit of analysis: window vs.\ session}
+\begin{me}{Nov 7, 1:14 am}
+\q{一份可观察的信号清单：哪些行为可以触发提醒，各自的误报风险是什么}\quad 触发提醒是啥意思呢
+
+\q{判断的单位： 我建议 window 和 session 两层都做，window 给证据，session 给最终走向。你觉得呢？}
+
+嗯是的。但是window和session的区别是啥呢。window就是unit的人和ai的交互是吗。
+
+session层面则是我们总结出来的pattern是不是呢。
+
+然后我们主要是围绕。
+
+这里的AI使用时再offloading/surrendering/ 或者可能有其他行为，类似于纯粹的augmenting（如果有文献支持），给一个window level的定义/定性。
+
+然后window串联起来时session，这时候不同的session 我们就可以看，比如说有没有在 offloading、surrendering 之间反反复复跳的这种？或者是不同行为出现的频率、前后顺序关系等等，就可以做很多这样的分析，起码能出很多图。然后我们可以在这中间去捕捉 pattern，再去制作 narrative，是不是？
+\en{What does ``trigger a reminder'' mean? \dots{} Yes. But what's the difference between window and session? A window is the unit of human--AI interaction, right? And the session level is the patterns we summarize? Then we mainly give each window a definition: is this AI use offloading, surrendering, or maybe some other behavior like pure augmenting (if the literature supports it). Windows chained together make a session. Then across sessions we can see, for example, whether people jump back and forth between offloading and surrendering, or how often different behaviors appear, what comes before what, and so on. That supports a lot of analysis, at least many figures. Then we catch patterns in there and build narratives, right?}
+\end{me}
+\begin{ai}
+\textbf{``Trigger a reminder''} comes from RQ3: whether observable features can ground \textbf{in-situ feedback}. E.g. a writing tool detects ``wrote nothing, had AI generate the whole thing, pasted it'' and asks: ``Is this argument yours? Want to write your view first?'' A false alarm is when the writer did think, and the tool still nags.
+
+{\tbl\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+ & What it is & Example\\\midrule
+\textbf{window} & one interaction: request $\rightarrow$ AI reply $\rightarrow$ the writer's next action & ask AI for a conclusion, then paste it whole\\
+\textbf{session} & all of one person's windows on one writing task, in time order & one NIRVANA essay; one WildChat conversation\\
+\textbf{pattern} & a regularity we infer across many sessions & ``writes first, then gradually hands over''\\\bottomrule
+\end{tabularx}}
+
+Your understanding is basically right, with one distinction: \textbf{the session is data; the pattern is our conclusion.} I agree with your pipeline: (1) window judgment: offloading, surrender, augmenting, undecidable, \textbf{plus a neutral/mechanical class} (e.g. checking a spelling); augmenting only if the literature supports it as its own class; (2) sessions: colored timelines, transition matrices, frequency by early/middle/late position; (3) patterns such as ``gradual handover,'' ``always hand over,'' ``switching''; (4) narratives with counterexamples.
+
+\textbf{This changes what we code next.} The 100 windows were sampled \textbf{scattered}: each of the 26 NIRVANA sessions has only a few coded, so timelines would have gaps. Code \textbf{whole sessions}: complete NIRVANA (only 347 windows in total) and sample WildChat by whole conversation.
+\end{ai}
+\begin{note}
+My questions fixed the unit of analysis and the shape of the results: window = evidence, session = trajectory, patterns and narratives on top. Moving from scattered windows to whole sessions is what made the temporal findings in the paper possible, such as when surrender appears in a session and whether writers come back from it.
+\end{note}
+
+\needspace{10\baselineskip}
+\subsection{``Where did RQ1--3 come from?''}
+\begin{me}{Nov 7, 1:18 am}
+\q{这来自 RQ3：可观察的特征能否作为 in-situ feedback 的依据。\dots}
+
+这个RQ1-3你是从哪里得到的呢？这个是earlier version的吧，我们后面不是完全不错artifact，就是5个RQ了吗。
+\en{Where did you get these RQ1--3? Isn't that an earlier version? Didn't we later drop the artifact entirely and have 5 RQs?}
+\end{me}
+\begin{ai}
+\textbf{These 3 RQs come from the material you pasted at the start}: the ChatGPT conversation quoted the proposal and Milestone 1, and I copied them into \tg{BRIEF.md} as ``verbatim.'' I searched all your earlier messages and project files: only this version exists; no 5-RQ version, nothing about dropping the artifact. \cut{} Coding already done is unaffected (Q1--Q5 describe behavior only), but the v1.2 rules, Bet 5 and Milestone 2 must follow the current RQs. Please paste them.
+\end{ai}
+\begin{me}{Nov 7, 1:21 am}
+oh我记错了，是不是 \ {\color{muted}[pasted a table: the codebook's 5 coding questions Q1 Writing Operation, Q2 Delegation, Q3 Decision Contribution, Q4 Verification, Q5 Output Uptake; and the 3 RQs: Boundary, Awareness, Signals]} 是这个情况是吧。
+\en{Oh, I misremembered, didn't I? \dots{} So this is the situation, right?}
+\end{me}
+\begin{ai}
+Right. Your ``5'' are the codebook's Q1--Q5, which \textbf{code behavior}; the 3 RQs are what we \textbf{answer}.
+\par\vspace{1pt}{\tbl\begin{tabularx}{\linewidth}{@{}lYl@{}}
+\toprule
+ & What it is & Place in the framework\\\midrule
+Q1--Q5 & how each window is coded & layer 1: behavior\\
+Inference rules (new) & behavior combination $\rightarrow$ offloading / surrender / augmenting / neutral / undecidable & layers 2--3: link and judgment\\
+RQ1--RQ3 & the questions we answer & from window and session analysis\\\bottomrule
+\end{tabularx}}
+\par\vspace{3pt}RQ1 Boundary: window judgments by writing activity = the boundary map. RQ2 Awareness: analytic argument (no interviews). RQ3 Signals: observable features from session patterns, with false alarms.
+\end{ai}
+\begin{note}
+I checked where the AI's framing came from instead of trusting it. This time my memory was wrong, not the brief, but the check made the mapping explicit and stopped an unverified premise (RQs, mockup) from silently flowing into the later bets.
+\end{note}
+
+\textbf{Result.} Two minutes later the main session launched three parallel bets on the new design, with one rule I cared about: the rule-writing bet could not see new labels, and the coding bets could not see the rules.
+
+{\tbl\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+Bet & What it did & Outcome (verified by the main session)\\\midrule
+5 Inference layer & Wrote rules from the literature mapping Q1--Q5 codes to a leaning; calibrated on the 100; \textbf{froze and committed before new labels existed} & 22 ordered rules; every window gets exactly one class; surrender grounded in Shaw \& Nave, offloading in Risko \& Gilbert, augmenting kept with literature support\\
+6 All of NIRVANA & Coded all 347 windows so all 71 sessions are complete; coders saw full history & $\kappa$ decision 0.80, verification 0.79, uptake 0.85; adjudicator favored A 159:45, reported\\
+7 WildChat at scale & 139,736 usable conversations $\rightarrow$ LLM-labelled seeds $\rightarrow$ keywords + embeddings $\rightarrow$ LLM review $\rightarrow$ 2,236 writing conversations; 35 whole conversations coded (151 windows) & precision 98\% (another model, 118/120), recall about 12\%; $\kappa$ 0.92 / 0.94 / 0.92\\\bottomrule
+\end{tabularx}}
+
+Then Bet 8 applied the \textbf{frozen} rules unchanged to the 428 new windows: 78.5\% received a clear class, against 79\% on the calibration set, so the framework held on unseen data.
+
+% =========================================================
+\needspace{12\baselineskip}
+\section{Pushing past cautious summaries toward theses (Nov 7, 2:47--2:52 pm)}
+
+\begin{me}{Nov 7, 2:47 pm}
+不是，是说M2 这里的核心结论，用3个sentence以内，10个number以内讲清楚
+\en{No, I mean: state M2's core conclusions in at most 3 sentences and at most 10 numbers.}
+\end{me}
+\begin{ai}
+(1) The frozen v1.2 rules applied to 428 new windows give a class to 78.5\%, nearly the 79\% at calibration. (2) Surrender-leaning is 28\% in NIRVANA and 46\% in WildChat, but WildChat's is almost all weak ``just asked AI to write''; the 15 strong surrender windows are all in NIRVANA. (3) In 17 of 29 NIRVANA sessions with surrender, writers later returned to supporting uses; ``surrender persists'' and ``surrender escalates'' did not hold up.
+\end{ai}
+\begin{me}{Nov 7, 2:48 pm}
+我们可以不先特别保守。
+
+我们核心observe到的pattern有什么呢
+\en{We don't have to be especially conservative for now. What are the core patterns we observed?}
+\end{me}
+\begin{ai}
+\begin{minipage}[t]{0.55\linewidth}
+\par\vspace{1pt}{\tbl\begin{tabularx}{\linewidth}{@{}Ycl@{}}
+\toprule
+Window-level use & $n$ & Leans\\\midrule
+Paste whole, unchecked & 32 & surrender (30/32)\\
+Only polish the surface & 30 & surrender\\
+AI drafts, draft stays in chat & 72 & surrender (69/72)\\
+Select and rewrite & 46 & offloading (37/46)\\
+Ask AI, then write yourself & 52 & augmenting (37/52)\\
+Own draft to AI for language & 68 & offloading\\
+Real checking (reasons, sources) & 13 & almost nobody\\\bottomrule
+\end{tabularx}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\par\vspace{1pt}{\tbl\begin{tabularx}{\linewidth}{@{}lcY@{}}
+\toprule
+Session type & $n$ & Trait\\\midrule
+Always surrender & 34 & short, avg 4 windows\\
+Always supporting & 40 & shorter, avg 3\\
+Switching & 23 & long, avg 9\\\bottomrule
+\end{tabularx}}
+
+\vspace{3pt}
+\footnotesize\textbf{Temporal:} 33 of 52 surrender sessions start with surrender; behavioral surrender sits later (mean position 0.58 vs.\ 0.50 shuffled, $p$=0.01); coming back needs an editor: 17/29 NIRVANA vs.\ 2/21 WildChat.
+\end{minipage}
+
+\vspace{3pt}
+\textbf{One line:} the boundary is whose hand the text passes through. AI text that enters the essay unchanged leans to surrender; when the writer selects, rewrites or writes, it leans to offloading or augmenting. Almost nobody checks the AI's content.
+\end{ai}
+\begin{me}{Nov 7, 2:52 pm}
+可以多做 sessio 层面，和时间顺序上的pattern 的挖掘吗。
+
+然后我们带着更多挖掘出来的pattern来raise to thesis，去回答我们的RQ
+\en{Can we do more mining of session-level and temporal patterns? Then take the patterns we mine, raise them to theses, and answer our RQs.}
+\end{me}
+\begin{ai}
+Handed to the Bet 8 session as new bet 0010. \textbf{To mine:} session archetypes (cluster category sequences); frequent 2--4 step motifs vs.\ shuffled; turning points before switching into or out of surrender; writing stage; how much own text grows; time to first surrender and to return; \textbf{dwell time} after the AI reply as an observable proxy for thinking, since Shaw \& Nave define surrender by its absence; share of AI text in the final essay. \textbf{Tone, as you asked:} observed patterns stated as findings, caveats collected in one Limitations section; the rebuttal agent only checks that each claim has data behind it. v1.2 rules unchanged; no recoding.
+
+\cut{} \textbf{Result: 23 findings mined; an independent agent tried to refute each; four theses survived.}
+\par\vspace{1pt}{\tbl\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+ & Thesis & Key evidence\\\midrule
+T1 Boundary & Pasting itself is not the line; whose content and what happens after is & after a whole paste: median 6 more characters typed, back in chat in about 70 s; after select-and-rewrite: 305 characters, about 288 s; final essays 81\% AI-written (median) in sessions with behavioral surrender vs.\ 0\%\\
+T2 Anchor & The writer's own draft is an anchor & with own draft on screen, next window is surrender 21\% vs.\ 65\% without; 0 of 7 WildChat sessions that opened with the writer's draft showed surrender\\
+T3 Awareness & Surrender leaves no trace & dwell 58 s vs.\ 152 s; writers notice ``this text isn't mine'' (lower ownership) but not ``I didn't think this argument''\\
+T4 Signals & Two log events, no content reading, catch about 2/3 of surrender & (a) asking with a near-empty page ($<$200 chars); (b) a big paste ($\geq$200) then almost no typing ($<$50); together 63\% of surrender, 70\% of behavioral surrender\\\bottomrule
+\end{tabularx}}
+\end{ai}
+\begin{note}
+I pushed in three steps: compress (3 sentences, 10 numbers) to see what we really had; stop hedging (``不先特别保守'') so patterns were stated as findings, with caveats in one place; then go deeper on sessions and time, and lift patterns into theses that answer the RQs. The four theses of the final paper come from this exchange. A refuting agent still had to approve every claim.
+\end{note}
+
+% =========================================================
+\needspace{12\baselineskip}
+\section{Shaping the paper and correcting framing (Nov 8--23)}
+
+\begin{me}{Nov 8, 7:14 pm}
+[country] 写美国。因为实在美国做的。
+
+你觉得这个长度合适吗。
+
+然后我想做更多的visual，无论是charts，还是示意图。对吧。
+
+用示意图展示无论是说我们的example啊，打标啊，或者重要的concept呢，是不是。
+\en{Put the US for [country], since the work was done in the US. Do you think this length is right? And I want more visuals, both charts and diagrams, right? Use diagrams to show our examples, the labelling, or the important concepts.}
+\end{me}
+\begin{ai}
+Length is fine (17 pages body); the problem is too many tables: 9 tables, only 5 figures. So no more words; replace tables and text with figures. \textbf{Diagrams to add:} behavior $\rightarrow$ inference (which step is observed, which inferred); anatomy of a window; a worked labelling example contrasting whole paste (\tg{e41}) with select-and-rewrite (\tg{e24}); a concept map of the surrender / offloading / augmenting boundary; data and method flow down to 528 windows and 106 sessions; window $\rightarrow$ session $\rightarrow$ archetype; what happens after the AI reply; where the two log signals fire. One color per category, colorblind-safe; every number traceable; alt text on every figure. \cut{} \textbf{Done:} 11 figures, 3 tables.
+\end{ai}
+\begin{me}{Nov 8, 10:43 pm}
+太长了，我觉得控制在11页以内有可能吗，把正文。
+\en{It's too long. Do you think it's possible to keep the body within 11 pages?}
+\end{me}
+\begin{me}{Nov 8, 11:44 pm}
+你感觉我们的appendix写这么长真的好吗？\\
+然后citation不需要单独从新的一页新开吗。
+
+你感觉有必要搞这么多附录吗主要是。
+\en{Do you really think such a long appendix is good? And don't citations need to start on a new page? Mainly: do you think we need this many appendices?}
+\end{me}
+\begin{ai}
+Not necessary. Last round I moved details into the appendix to avoid losing content; the body got shorter but the paper stayed 27 pages, so the reader reads no less. \cut{} Keep A (codebook, required, $-$15 if missing) and the agreement and AI-use tables; move the rest to the supplement. \textbf{Also a problem I introduced:} study duration and tools are required in the Method, and I moved both to the appendix; they go back in the body. References do not need a new page.
+\end{ai}
+
+On Nov 23, while answering the remaining TODOs, Claude added a sentence saying NIRVANA's authors recruited students through mailing lists and Prolific. I corrected how that was framed:
+
+\begin{me}{Nov 23, 10:10 pm}
+\q{NIRVANA 这条和你说的不一样，需要你知道。\dots}
+
+这个人人家已经用完做完的数据集，我没有conduct nirvana的research，我们使用他们已经有的东西的。
+
+\q{Barriers 是什么 \dots}
+
+所有这些比较personal的，我们后面统一来做。
+
+我们可以先focus 上这个research里面的东西本身你知道吧。
+\en{This is a dataset they already finished and released. I did not conduct the NIRVANA research; we are using what they already have. \dots{} All the more personal parts we'll do together later. Let's focus on the research content itself first, you know?}
+\end{me}
+\begin{ai}
+Understood: NIRVANA is someone else's finished, public dataset, and you only reused it. ``Its authors recruited\dots'' could read as if you recruited them. The paragraph now first says ``I did not run the NIRVANA study and reused its released data,'' then ``Its original authors report that they recruited\dots,'' so recruitment and compensation are attributed to them. The information stays, because the assignment requires recruitment and compensation in the Method; for secondary data the convention is to report the original authors' account.
+\end{ai}
+\begin{note}
+At the writing stage I kept the paper honest and readable: more figures instead of tables, an 11-page body, a short appendix, and clear attribution of other people's data collection. I kept the personal sections (Barriers reflections, AI Use Statement review details) for myself rather than letting the agent write my voice.
+\end{note}
+
+\vfill
+{\footnotesize\color{muted}\textbf{Sources.} Main session \tg{b4793d94} (Nov 6--24); bet sessions \tg{1bac9901} (data), \tg{d9e60b87} (literature), \tg{0964b1d5} (codebook), \tg{0760c3a2} (coding), \tg{3cb83d91} (inference rules), \tg{e50b4ca0} (all NIRVANA), \tg{d63d6bd7} (WildChat), \tg{21db744b} (analysis), \tg{18094105} (paper). Raw transcripts are Claude Code \tg{.jsonl} files. Excerpts omit tool calls, progress pings and any dataset text. Times converted from UTC to Pacific.}
+
+\end{document}
