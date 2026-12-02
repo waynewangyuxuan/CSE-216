@@ -162,33 +162,27 @@ def fig_anatomy():
 
 
 def fig_worked():
-    h = 3.05
-    fig, ax = canvas(h)
-    cols = [(0.1, 2.35), (2.55, 0.85), (3.5, 1.15), (4.75, 1.15)]
-    heads = ["Observed in the log (paraphrased)", "Codes (AI coders)", "Rule (script)", "Category (inference)"]
-    top = h - 0.26
-    for (x, w), t in zip(cols, heads):
-        ax.text(x + w / 2, top + 0.13, t, ha="center", va="center", weight="bold", fontsize=7.5, color=INK)
-    ax.add_patch(Rectangle((0.03, 0.03), 2.46, top - 0.03, fc="none", ec=RULE, lw=0.7, ls=":"))
-    ax.text(0.09, 0.1, "observed", fontsize=7, color=INK2, va="center", style="italic")
-    ax.add_patch(Rectangle((2.5, 0.03), 3.47, top - 0.03, fc="none", ec=RULE, lw=0.7, ls=":"))
-    ax.text(2.56, 0.1, "assigned and inferred: nothing here measures thinking", fontsize=7, color=INK2, va="center", style="italic")
+    fig, ax = canvas(2.65)
+    label_x, first_x, second_x = 0.01, 1.16, 3.67
+    ax.text(first_x, 2.51, "A whole essay", fontsize=10, weight="bold", color=INK)
+    ax.text(second_x, 2.51, "One revised sentence", fontsize=10, weight="bold", color=INK)
     rows = [
-        (1.5, "NIRVANA-e41-t06: whole paste", "The editor is empty. The writer asks for\nthe essay in a form ready to copy, copies\nit 6.5 s after the response and pastes\n4,681 characters. Nothing is changed.",
-         "F8  D4  V0  U1\nnone visible\nC2", "R09\nD4, no check, U1,\nno own work\nvisible, C2", "Surrender-leaning\nstrong", "SLb", "Alternative: silent\nevaluation first"),
-        (0.28, "NIRVANA-e24-t01: partial take", "The only text in the editor becomes the\nrequest. The writer copies one AI sentence,\nchanges its ending and types a paragraph:\n1,271 characters typed, 334 pasted, 577 s.",
-         "F4  D3  V0  U3\nnone visible\nC2", "R08\nD3 or U3, after\nearlier rules\ndo not match", "Offloading\nmoderate", "OFF", "Alternative: the part\nkept may be AI's"),
+        (2.24, "Request", "Make the existing AI essay\nready to copy.", "Draft an essay from the\nassigned perspective."),
+        (1.75, "Editor record", "Pasted the full AI response into\nan empty editor (4,681 characters).", "Kept one AI sentence, changed its\nending, and wrote a paragraph."),
+        (1.25, "Coding basis", "AI supplied the substance. Whole\npaste, with no visible check.", "AI supplied text. The writer selected\na passage and changed its meaning."),
+        (0.39, "Still unknown", "The writer may have evaluated\nthe essay before pasting.", "The AI may have shaped the ideas\nin the writer's own prose."),
     ]
-    for y, title, obs, codes, rule, cat, tok, alt in rows:
-        ax.text(0.14, y + 1.0, title, fontsize=7.5, weight="bold", color=INK, va="center")
-        box(ax, 0.1, y, 2.35, 0.86, obs, align="left", fs=7.3)
-        box(ax, 2.55, y, 0.85, 0.86, codes, ls="--", fs=7.3)
-        box(ax, 3.5, y, 1.15, 0.86, rule, fc=SCRIPT_FILL, fs=7.3)
-        cat_box(ax, 4.75, y + 0.34, 1.15, 0.52, cat, tok, weight="bold")
-        ax.text(5.325, y + 0.16, alt, ha="center", va="center", fontsize=6.9, color=INK2, linespacing=1.1)
-        arrow(ax, (2.45, y + 0.43), (2.55, y + 0.43))
-        arrow(ax, (3.4, y + 0.43), (3.5, y + 0.43))
-        arrow(ax, (4.65, y + 0.6), (4.75, y + 0.6))
+    for y, label, first, second in rows:
+        ax.plot([0, 5.99], [y + 0.12] * 2, lw=0.55, color=RULE)
+        ax.text(label_x, y, label, fontsize=7.7, color=INK2, va="top", weight="bold")
+        for x, txt in [(first_x, first), (second_x, second)]:
+            ax.text(x, y, txt, fontsize=8.0, color=INK, va="top", linespacing=1.16)
+    ax.plot([0, 5.99], [0.89] * 2, lw=0.55, color=RULE)
+    ax.text(label_x, 0.73, "Interpretation", fontsize=7.7, color=INK2, va="center", weight="bold")
+    for x, label, category in [(first_x, "Surrender-leaning (strong)", "SLb"),
+                               (second_x, "Offloading (moderate)", "OFF")]:
+        ax.plot([x + 0.02] * 2, [0.61, 0.85], color=COL[category], lw=2.8)
+        ax.text(x + 0.11, 0.73, label, color=INK, fontsize=8.0, weight="bold", va="center")
     save(fig, "worked")
 
 

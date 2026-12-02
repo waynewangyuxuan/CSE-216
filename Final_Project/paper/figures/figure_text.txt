@@ -57,44 +57,31 @@ Q5 uptake
 paste, type,
 iterate, leave
 Codes record behavior. Silent reading or thinking leaves no code.
-Observed in the log (paraphrased)
-Codes (AI coders)
-Rule (script)
-Category (inference)
-observed
-assigned and inferred: nothing here measures thinking
-NIRVANA-e41-t06: whole paste
-The editor is empty. The writer asks for
-the essay in a form ready to copy, copies
-it 6.5 s after the response and pastes
-4,681 characters. Nothing is changed.
-F8  D4  V0  U1
-none visible
-C2
-R09
-D4, no check, U1,
-no own work
-visible, C2
-Surrender-leaning
-strong
-Alternative: silent
-evaluation first
-NIRVANA-e24-t01: partial take
-The only text in the editor becomes the
-request. The writer copies one AI sentence,
-changes its ending and types a paragraph:
-1,271 characters typed, 334 pasted, 577 s.
-F4  D3  V0  U3
-none visible
-C2
-R08
-D3 or U3, after
-earlier rules
-do not match
-Offloading
-moderate
-Alternative: the part
-kept may be AI's
+A whole essay
+One revised sentence
+Request
+Make the existing AI essay
+ready to copy.
+Draft an essay from the
+assigned perspective.
+Editor record
+Pasted the full AI response into
+an empty editor (4,681 characters).
+Kept one AI sentence, changed its
+ending, and wrote a paragraph.
+Coding basis
+AI supplied the substance. Whole
+paste, with no visible check.
+AI supplied text. The writer selected
+a passage and changed its meaning.
+Still unknown
+The writer may have evaluated
+the essay before pasting.
+The AI may have shaped the ideas
+in the writer's own prose.
+Interpretation
+Surrender-leaning (strong)
+Offloading (moderate)
 Support side
 Surrender-leaning side
 the writer's own content

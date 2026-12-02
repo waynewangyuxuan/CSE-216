@@ -94,21 +94,59 @@ This is a secondary analysis of existing logs that combines qualitative coding, 
 
 \subsection{Codebook and coding}
 
-The unit of coding is the \emph{window}: one request, the AI's response, and the writer's first relevant next action before the next request. Codes describe behavior and never cognition, because a writer may read and judge silently. Each window is coded on five questions (Appendix~\ref{app:codebook}). Q1 records the operation requested, from which a script derives the writing stage. Q2 records what the writer asks for. Q3 records where the response's main content came from and what the next action shows: \code{D0} no substantive decision, \code{D1} the writer's content, \code{D2} an AI proposal left open, \code{D3} the writer chose or revised, \code{D4} the AI proposal taken. Q4 records only visible checks of this response, from \code{V0} (none) through \code{V4} (compared with a source). Q5 records uptake, from \code{U1} (pasted unchanged) through \code{U7} (the writer types new text) and \code{U8} (moved on). A \code{prior\_own\_work} field records whether the writer's own draft is visible before the request. I wrote codebook v1.0 from the proposal and Milestone 1, with AI help in organizing ideas and gathering sources. AI coders piloted the codebook over four rounds (132 windows). One disagreement concerned a writer who trimmed a few characters where pasted text joined the existing draft. The coders differed on whether that counted as an edit and whether it showed that the writer had checked the response. The revised instructions treat trimming at the join as a direct paste with no visible check. Changing a claim or its supporting evidence counts as a substantive edit. I approved version 1.1, which was frozen on November 6, 2026.
+Consider two writers revising an introduction. One gives the AI a claim and asks for clearer wording. The other asks the AI to supply the claim. Both are revising, and both might paste the reply. To distinguish them, I needed to follow a writing decision from the request to what the writer did next. I used one \emph{window} per request: the request, the AI response, and the writer's first relevant subsequent action. I also recorded whether the writer's own notes or draft were visible before the request.
 
-All windows were coded by AI agents in Claude Code. Coder A (Claude Opus 5.5) and Coder B (Claude Sonnet 5.5) were instructed not to read each other's labels, and a transcript audit found that none did. A fresh Opus 5.5 adjudicator ruled on disagreements without knowing which coder was which. A Claude Fable 5.1 agent coded a 20-window set that had been reserved for human coding, which is a third AI check and not human validation. Across the three main coding runs, Cohen's $\kappa$ \cite{cohen1960} between coders, also reported in prior prompt coding \cite{jelson2026chi,poquet2026}, is 0.80 to 0.94 on \code{decision}, 0.79 to 0.94 on \code{verification} and 0.85 to 0.92 on \code{uptake} (Table~\ref{tab:agreement}). The rules applied to each coder's labels separately give the same category on 89.2\% of 528 windows ($\kappa = 0.86$).
+I developed the five questions in Table~\ref{tab:codingquestions} from the proposal and first milestone. Writing-process models helped identify the operation under way \cite{flower1981,wan2024}. Studies of who directs a request and which writing tasks are delegated motivated a separate question about what the writer asked the AI to contribute \cite{poquet2026,chen2026}. Research on conversational follow-ups and editor traces provided ways to observe what happened to a suggestion \cite{mysore2025,jelson2026nirvana,welzel2026}. I kept the source of an idea, the evidence for checking it, and its eventual use separate: a writer can check a suggestion and still paste it verbatim.
+
+\begin{table}[H]
+\caption{Five coding questions and their links to the research questions on the support--substitution boundary (RQ1), writer awareness (RQ2), and feedback signals (RQ3).}
+\label{tab:codingquestions}
+\small
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{@{}p{0.27\linewidth}@{\hspace{0.025\linewidth}}p{0.36\linewidth}@{\hspace{0.025\linewidth}}p{0.32\linewidth}@{}}
+\toprule
+\textbf{Question for the coder} & \textbf{What to look for} & \textbf{What it helps answer} \\
+\midrule
+\textbf{Q1.} What part of writing is under way? &
+Identify the main task, such as framing a claim, drafting prose, or revising a paragraph. &
+\textbf{RQ1.} Where in the writing process does delegation occur? \\[3pt]
+\textbf{Q2.} What help does the writer ask for, and with which part of the text? &
+Distinguish a request for possible claims from a request for one finished claim to insert. &
+\textbf{RQ1.} How much of the decision does the request hand over? \\[3pt]
+\textbf{Q3.} Who supplied the substance, and who shaped the choice? &
+Trace the main idea to the writer or the AI. Record whether the writer selected, changed, or took up an AI proposal. &
+\textbf{RQ1, RQ2.} Whose judgment is visible? Could the wording obscure where the idea came from? \\[3pt]
+\textbf{Q4.} What check on the response is visible? &
+Distinguish a request to recheck from a challenge with a reason or a comparison with a source. &
+\textbf{RQ1, RQ2.} What evidence of scrutiny is available when interpreting adoption? \\[3pt]
+\textbf{Q5.} What did the writer do with the response? &
+Look for a direct paste, a changed claim, newly typed text, a chat follow-up, or an explicit rejection. &
+\textbf{RQ1, RQ3.} Was uptake visible? Which actions could an editor detect? \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For RQ2, these records support hypotheses about what a writer might notice. A silent evaluation leaves no trace, and an idea can survive even when the writer replaces every word. For RQ3, I compared the resulting categories with events an editor can count, such as a large paste followed by little typing. WildChat exposes only the chat, so an editor action outside that record remains unknown.
+
+I wrote the first codebook with AI assistance. AI coders then piloted it over four rounds (132 windows). In one pilot, a writer trimmed a few characters where a paste joined the existing draft. Coders disagreed about whether this showed both an edit and a check. The revised instructions count trimming at the join as a direct paste with no visible check. Changing the claim or its evidence counts as a substantive edit. I approved the behavioral codebook (v1.1) on November 6, 2026. Appendix~\ref{app:codebook} gives the individual labels.
+
+Two Claude Code agents (Opus 5.5 and Sonnet 5.5) independently applied the codebook. A transcript audit checked that neither read the other's labels. A separate Opus agent adjudicated disagreements with coder identities hidden. A Fable 5.1 agent coded a reserved set of 20 windows as an additional model check. Across the three main coding runs, Cohen's $\kappa$ \cite{cohen1960} ranged from 0.80 to 0.94 for decision, 0.79 to 0.94 for verification, and 0.85 to 0.92 for uptake (Table~\ref{tab:agreement}). Applying the same rules to each coder's labels produced matching categories for 89.2\% of the 528 windows ($\kappa=0.86$). Section~\ref{sec:authorreview} reports my separate review.
 
 \subsection{From codes to a category}
 \label{sec:rules}
 
-Codebook v1.2 adds an ordered rule table, R00--R20 and R99, in which the first match wins, so every window gets exactly one category. Each rule states a source and its main alternative reading. Strength grades the link between behavior and source, from \emph{strong} to \emph{weak}. A category is a literature-grounded inference from behavior. It is not a probability, not a measurement of cognition and not a judgment of the person. The rules were written from the sources, reviewed against 100 calibration windows, then frozen and hashed, and a script checks that hash before every analysis run. They gave a category other than indeterminate to 336 of the 428 windows outside calibration (78.5\%).
+A request can look like automation even when its answer plays a smaller role in the draft. Contractor and Reyes use requests for generated text as an example of automation \cite{contractor2026}. Shaw and Nave locate cognitive surrender in the uncritical adoption of an answer \cite{shaw2026}. These accounts emphasize different moments: the request shows what the writer was willing to delegate, while the next action can show what the writer actually took. I kept both pieces of evidence and allowed the second to change how I interpreted the first.
 
-The surrender-leaning rules draw on uncritical adoption \cite{shaw2026}, copied answers \cite{bastani2025} and automation \cite{contractor2026}. The offloading rules draw on demand reduction \cite{risko2016} and on reasoning that stays active \cite{shaw2026}. The augmenting rules draw on augmentation \cite{contractor2026} and instrumental help \cite{maier2026}. Neutral-mechanical is a project category with no source. Two kinds of surrender-leaning window are kept apart. \emph{Request-only} windows come from R16: generation was requested and the output was iterated or left in chat, so no adoption is seen. \emph{Behavior-based} windows come from any other surrender rule, such as an unchecked paste. Offloading and augmenting together are called \emph{support}. Figure~\ref{fig:worked} walks two real windows through these steps, and Figure~\ref{fig:concept} places the categories on the dimensions that separate them.
+Figure~\ref{fig:worked} shows why this choice matters. One writer asked for an existing AI essay in a format ready to copy, then pasted the complete response into an empty editor. The immediate request sounds procedural, yet it culminated in adopting the essay. I classified this as \emph{surrender-leaning}. Another writer requested an essay, kept one sentence, changed what it claimed, and wrote the surrounding paragraph. The request delegated more than the writer ultimately used. The visible decision about what to keep and change led to \emph{offloading}. The first writer could have evaluated the essay silently, and the second could still have borrowed its reasoning.
+
+Two distinctions follow. First, delegating wording can reduce effort while leaving the argument with the writer \cite{risko2016,shaw2026}. I used \emph{offloading} for this kind of delegation and \emph{augmenting} when, for example, the writer used an explanation to continue composing. Both contribute to the support side of RQ1. The distinction depends on the goal: if the task is to learn to phrase an argument, delegating the wording gives up part of the practice. Second, requesting a draft and then continuing or moving on in chat can suggest delegation even when adoption remains unobserved \cite{bastani2025,contractor2026}. I retained these cases as weak, \emph{request-only} evidence and reported them separately from \emph{behavior-based} surrender-leaning cases. A purely mechanical act, such as formatting a reference, could receive the \emph{neutral-mechanical} category. Cases with insufficient evidence for a rule were \emph{indeterminate}.
+
+I implemented these choices as ordered rules (v1.2). The first matching rule assigns one category per window. For instance, a reasoned challenge or comparison with a source takes precedence over a later paste. Each substantive rule records an alternative explanation and grades how directly the trace supports the interpretation. A strong match describes the evidence visible in the log, even when the writer's private deliberation remains unknown. The rules were checked against 100 calibration windows and frozen before the remaining analysis. A script verifies the saved rules before each run. Of the 428 windows outside calibration, 336 (78.5\%) received a category other than indeterminate. Figure~\ref{fig:concept} summarizes the patterns across sessions.
 
 \begin{figure}[tbp]
 \includegraphics[width=\linewidth]{worked.pdf}
-\caption{From behavior to inference, for a contrast pair of real windows (paraphrased; no dataset text). A whole paste (\code{D4}) and a partial take (\code{D3}) both move AI text into the editor. The codes record what happened, a frozen rule assigns the category, and the category stays an inference with a stated alternative reading.}
-\Description{Two rows, each running left to right through four columns: observed in the log, codes, rule, and category. Row one, window NIRVANA-e41-t06: codes F8, D4, V0, U1, rule R09, category surrender-leaning, strong, alternative reading of silent evaluation first. Row two, window NIRVANA-e24-t01: codes F4, D3, V0, U3, rule R08, category offloading, moderate, alternative reading that the part kept may be AI's. A dotted boundary separates the observed column from the assigned and inferred columns.}
+\caption{Why a paste can support different readings. Two NIRVANA interactions are paraphrased from the editor and chat records. The cases match rules R09 (whole essay) and R08 (one revised sentence) in Appendix~\ref{app:codebook}.}
+\Description{Two examples compare requests, editor actions, and rule-based interpretations. A writer requests a copy-ready essay and pastes it whole; the rule assigns strong surrender-leaning evidence, with silent evaluation still possible. A writer requests an essay but keeps and revises one sentence and writes a paragraph; the rule assigns moderate offloading evidence, with possible influence on the argument.}
 \label{fig:worked}
 \end{figure}
 % src: report/narratives.md s4, s5; inference/CSE216_Writing_Codebook_v1.2.md s9.3
@@ -124,7 +162,26 @@ The surrender-leaning rules draw on uncritical adoption \cite{shaw2026}, copied 
 \subsection{Author review of coded interactions}
 \label{sec:authorreview}
 
-I reviewed 30 interactions, 20 from NIRVANA and 10 from WildChat. For each case I read the available context and considered two questions separately. Did the behavior labels accurately describe the writer's actions? Did those actions support the assigned interpretation? I fully accepted the behavior labels in 25 cases and partially accepted them in five. I fully accepted the inferred category in 23 cases, partially accepted it in four, and rejected it in three. For example, I agreed with a description of a writer who used part of a suggested introduction, edited it, and explicitly declined the proposed conclusion. I disagreed with classifying that interaction as surrender-leaning. I was the sole reviewer and could see the assigned labels. These judgments describe the reviewed cases. The statistical analyses used the frozen rules and original labels.
+I reviewed 30 interactions (20 NIRVANA, 10 WildChat). With the original context and assigned labels in view, I judged each case twice. First, did the behavioral labels describe the writer's actions accurately? Second, did those actions warrant the category assigned by the rules? Table~\ref{tab:authorreview} reports my full, partial, and rejected judgments for each question.
+
+\begin{table}[H]
+\caption{Author agreement with the coding of the same 30 interactions. Each row counts cases.}
+\label{tab:authorreview}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\textbf{Judgment reviewed} & \textbf{Fully accepted} & \textbf{Partially accepted} & \textbf{Rejected} \\
+\midrule
+Model description of behavior & 25 (83.3\%) & 5 (16.7\%) & 0 (0.0\%) \\
+Rule-based interpretation & 23 (76.7\%) & 4 (13.3\%) & 3 (10.0\%) \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The review gives me confidence in using the AI labels to describe recurring writing behaviors. Five descriptions needed qualification, and I rejected none. The category rules also fit my reading in most cases, but the three rejections show where interpretation can go wrong. One writer edited part of a suggested introduction and explicitly declined the proposed conclusion. I accepted that description and rejected the surrender-leaning category because the writer had decided which part of the argument to keep.
+
+I was the sole reviewer and could see the assigned labels. These rates therefore measure alignment with my reading of the 30 cases. They cannot establish accuracy across the corpus or confirm what the writers thought. The corpus analyses use the original labels and frozen rules.
 
 \subsection{Analysis}
 
