@@ -1,14 +1,72 @@
+Method Reflection
+Reflection word count: 739
+Method-focused reading
+[1] David Byrne. 2022. A worked example of Braun and Clarke's approach to reflexive
+thematic analysis. Quality & Quantity 56, 1391-1412. Published online 2021.
+https://doi.org/10.1007/s11135-021-01182-y
+Research
+[2] Eunkyung Jo, Yuin Jeong, SoHyun Park, Daniel A. Epstein, and Young-Ho Kim. 2024.
+Understanding the Impact of Long-Term Memory on Self-Disclosure with Large Language
+Model-Driven Chatbots for Public Health Intervention. In Proceedings of the CHI Conference
+on Human Factors in Computing Systems (CHI '24). https://doi.org/10.1145/3613904.3642420
+Reflection
 Why this reading
-When I think about evaluating an interactive system, my default is a usability study. I chose Olsen because it questions that default and offers alternatives, which I need to justify evaluation choices in my own research.
-Olsen's argument
-Olsen warns of a usability trap: usability testing assumes minimal training, standardized tasks, and problems small enough to test in an hour or two, assumptions that toolkits often violate. He instead asks researchers to specify situations, tasks, and users (STU) and to argue for value through criteria including importance, generality, and reduced solution viscosity, the effort of iterating across possible solutions. Viscosity includes flexibility and expressive leverage, or achieving more with fewer design choices.
-The research: ABD-MT
-ABD-MT is an Android toolkit in which Observers sense user abilities, an Ability Modeler models them, and a UI Adapter changes the interface at runtime. The authors compare lines of code across five example apps (91.5% savings), run a two-hour study where 11 developers add four specified features to a to-do app after a tutorial, and collect four optional take-home apps and 62 ideated apps. They call the architectural separation the work's core contribution.
-Insight 1: The lab study avoids one trap assumption but accepts two
-Olsen sharpened what this study can show. The 20-minute tutorial addresses the minimal-training assumption. But the tasks were standardized and small: requests such as enlarging all widgets by 50% when a user has tremor took 3.1 to 7.8 minutes on average. These numbers credibly show a low learning barrier. They cannot show that the toolkit helps developers decide which adaptation suits which ability, because the experimenters had already made that decision. This refined my understanding of the trap. I first read Olsen as arguing against usability studies, but ABD-MT suggests a narrower lesson: a usability study can be valid if its claim stays the size of its tasks.
-Insight 2: Lines of code show leverage, not low viscosity
-The lines-of-code comparison, 3-24 lines against 88-174, is good evidence of expressive leverage. Viscosity concerns iteration, however, and this comparison counts one final implementation of each app, using what the authors consider the most concise version. It does not show how cheaply a developer can try a different adaptation. A specific improvement would be a mid-task change request, such as replacing enlarged widgets with hidden content when a user starts walking, while measuring the code changed and time taken. This keeps the study short while testing what Olsen actually cares about.
-Insight 3: The core claim is argued but not tested
-The authors present architectural separation as the core contribution because it allows new Observers to be added, yet every evaluation uses the toolkit as provided. The studies mainly test usability and expressiveness, which the authors treat as secondary to that claim. Olsen's flexibility criterion names the missing evidence, and the paper's own data supplies the test case: 16.1% of ideated apps needed additional abilities, such as noise levels, and 24.2% needed additional adaptations. Developers could be asked to add a noise Observer, with the evaluation recording how much of the Modeler and Adapter must change.
-Insight 4: A toolkit has two sets of users
-ABD-MT complicated how I understand STU. I first read it as specifying one set of users, but here developers use the toolkit while people with tremor or people walking use the resulting apps. The study covers only the first group, explicitly leaving end-user usability unevaluated. This matters for importance, which depends on target users' actual situations. It also weakens the generality evidence: the 85.5% and 83.9% coverage figures count ideas from student developers who had just learned the toolkit and could earn $10 for extra scenarios, so their ideas may mirror what they had seen. Combining the developer study with a deployment, where people with motor impairments use developer-built adaptations, would test whether those ideas matter to the people they target. For a toolkit, I would now write two STUs and evaluate each.
+My course project uses chat logs to tell when writers use an AI assistant to support their
+thinking and when they hand it over. I read Byrne to see where my coding sits.
+Byrne's account
+Byrne walks through Braun and Clarke's approach with a worked example. Three points matter
+here:
+  When themes are decided. In coding reliability, the researcher fixes the themes first, then
+looks for passages that fit. In reflexive analysis, the researcher codes the data first and
+builds themes afterwards, each around one idea.
+ What a code captures. A semantic code records what a person said. A latent code records
+what they meant.
+ How talk becomes text. Tone, pauses, and laughter are part of the data, so whoever
+interprets them should have heard the recording.
+
+The research: Jo et al.'s CareCall study
+CareCall is a chatbot that phones socially isolated adults in South Korea every week and asks
+about their health. Jo et al. compared users whose chatbot remembered earlier calls with users
+whose chatbot did not. Coding 1,252 call logs, they found that users with memory talked more
+about their health. They also interviewed nine users to understand why.
+Insight 1
+Jo et al. first ran their statistics, then went through the interviews looking for quotes that
+explained each result. By Byrne's first point, this is coding reliability: the themes were set
+before the interviews were read. The risk is that each quote goes into whichever existing box is
+closest, even when it says something new. One user was annoyed that the chatbot kept bringing
+up his illness. The paper filed this under privacy concerns. But he was not worried about
+privacy. He did not want to be reminded that he was sick. Elsewhere, other users said
+something similar: they were tired of the chatbot asking about pain that would never get better.
+Put together, these complaints show a problem the paper never names: a chatbot that
+remembers your illness can make you feel like a patient. The paper should either build themes
+from the interviews first, or call its analysis coding reliability.
+Insight 2
+By Byrne's second point, Jo et al.'s codes are semantic only: they count sharing by what users
+say, not what they mean. This can make giving up look like sharing. Users with memory
+scored higher on a code for health attitudes, whose example in the codebook is "I'm too old to
+get better." But elsewhere the paper quotes a user saying exactly this as a sign that memory
+made people share less. So the same sentence counts as more sharing in the numbers and less
+in the quotes. Byrne's answer is to code such sentences a second time for what they mean
+(latent codes).
+
+Insight 3
+When Jo et al. corrected the calls' automatic transcripts, they added notes about tone, such as
+"[chuckling]." The paper does not say who added them or how. This matters because the notes
+change what a quote means. Two users gave the same answer, "same old, same old." The one
+marked as chuckling is evidence that memory made the chatbot feel familiar. The unmarked
+one is evidence that memory frustrated users. Their other words differ too, but readers cannot
+check the notes. Byrne's third point is meant to prevent exactly this. Saying who added the
+notes, and how, would fix this.
+What this means for my project
+In my project, AI models coded 528 chat windows, and a set of rules, fixed before coding,
+sorts each window into a category. All three insights apply:
+  Insight 1: Like Jo et al., my rules sometimes put a case in the nearest box. Some writers
+take ideas from the AI and then write them up in their own words. My rules count this as
+support, but the thinking may still have come from the AI.
+ Insight 2: One rule decides by the request alone: if the writer asked the AI to write text
+and no further use is visible, the window counts as handing over thinking. It is my
+weakest rule. It barely predicts how much of the final essay is AI text; rules that also look
+at what the writer did next predict it much better. What a writer asks for does not show
+what they meant.
+ Insight 3: Too few windows have been coded by a person. Byrne wants interpreters close
+to the data, so I need more human-coded windows to check the AI.
