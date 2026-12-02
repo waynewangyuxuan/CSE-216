@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:"><title>写作互动 · 作者复核</title>
+<style>
+:root{--ink:#202924;--muted:#5c6860;--line:#dbe1d9;--green:#1c563e;--soft:#f2f6f1}*{box-sizing:border-box}body{margin:0;font:15px/1.55 'Inter',-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;color:var(--ink);background:#f9faf7}header{color:white;background:#253b30;padding:20px max(20px,calc((100vw - 1460px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}h1,h2,h3,p{margin:0}h1{font-size:24px;font-weight:640}h2{font-size:21px}h3{font-size:16px;margin-bottom:8px}.controls,.nav,.options{display:flex;gap:7px;align-items:center;flex-wrap:wrap}button,select,.upload{font:inherit;border:1px solid #b6c4b8;border-radius:6px;background:white;color:var(--green);padding:7px 11px;cursor:pointer}button:disabled{opacity:.45;cursor:default}button.primary{background:var(--green);color:white;border-color:var(--green)}header button,.upload{background:#f5f8f3}main{max-width:1490px;margin:auto;padding:16px 24px 40px}.nav{justify-content:space-between;border-bottom:1px solid var(--line);padding:3px 0 14px;margin-bottom:15px}.quiet,.meta,small{color:var(--muted)}.twocol{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(360px,.8fr);gap:20px}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:13px}.traceCard{margin:16px 0}.trace{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:6px;background:#fbfcfa;padding:11px;font-family:inherit;font-size:14px;line-height:1.58;margin:6px 0}.context{margin:9px 0}.context summary{cursor:pointer;color:var(--green)}.labels{width:100%;border-collapse:collapse;margin:6px 0 12px}.labels th,.labels td{vertical-align:top;border-bottom:1px solid var(--line);padding:7px 4px;text-align:left;overflow-wrap:anywhere}.labels th{width:36%;font-weight:560}.labels small{display:block;line-height:1.28;margin-top:2px}.result{border-left:3px solid #6a9875;padding-left:11px}.result .quiet{font-size:13px}fieldset{margin:13px 0 0;padding:0;border:0}legend{font-weight:600;margin-bottom:6px}.choice{cursor:pointer;display:inline-flex;align-items:center;gap:4px;line-height:1.3;background:#f6f8f3;border:1px solid var(--line);border-radius:6px;padding:5px 7px}.choice:has(input:checked){background:#dceade;border-color:#739b7e}.choice input{accent-color:var(--green);margin:0}label[for=note]{margin-top:12px;display:block;font-weight:600}textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit;resize:vertical}.status{font-size:13px;color:var(--green);min-height:1.6em}.tools{margin-top:10px}.method{margin-bottom:12px}progress{height:8px;accent-color:#4a7857;width:110px}.controls .status{color:white}.flag{color:#835322}.tabular{font-variant-numeric:tabular-nums}@media(max-width:850px){.twocol{grid-template-columns:1fr}.panel{padding:15px}main{padding:14px}.trace{max-height:240px}}
+</style></head><body>
+<header><div><h1>写作互动 · 作者复核</h1><span>查看原始互动，判断现有标注与分类是否有依据。</span></div><div class="controls"><button id="export">导出我的复核 JSON</button><label class="upload" tabindex="0" role="button" for="import">恢复记录</label><input id="import" type="file" accept=".json,application/json" hidden></div></header>
+<main><div class="nav"><div class="controls"><label for="jump">窗口</label><select id="jump"></select><button id="prev">上一个</button><button id="next">下一个</button></div><div class="controls tabular"><span id="count"></span><progress id="progress" max="30" value="0"></progress></div></div>
+<details class="method"><summary>怎么复核？样本怎么选的？</summary><p>逐条读请求、AI 回复与后续动作。如要判断某个观点最早由谁提出，可展开先前草稿和聊天。再看 AI 对行为的标注，并单独判断由规则推导的类别。每条确认后才计入汇总。部分认可或不认可时，请记下需要更改的地方；现有证据不足也可以是一项明确的判断。</p><p>从纳入会话分析的 498 个窗口中按数据来源和模型给出的类别定额选取 30 个，每段会话最多一个。NIRVANA 20 个，WildChat 10 个。每个数据源均覆盖五种类别，同时区分仅有请求证据和有后续行为证据的 surrender-leaning。此样本用于发现标签的优点与局限，比例仅描述你实际复核的窗口。</p><p>当前 HTML 含真实研究文本，供本机阅读。导出的 JSON 仅含窗口编号、你的判断与备注，请在备注里用自己的话概括。若本地预览无法保存，可在浏览器打开并定期导出。</p></details>
+<div class="twocol"><section class="panel"><h2 id="caseName"></h2><p class="meta" id="caseMeta"></p><details class="context" id="earlier"><summary>之前的互动记录</summary><pre class="trace" id="history"></pre></details><details class="context" id="editorBox"><summary>请求前的编辑器内容</summary><pre class="trace" id="editor"></pre></details>
+<div class="traceCard"><h3>作者的请求</h3><pre tabindex="0" class="trace" id="request"></pre></div><div class="traceCard"><h3>AI 的回复</h3><pre tabindex="0" class="trace" id="response"></pre></div><div class="traceCard"><h3>作者随后做了什么</h3><pre tabindex="0" class="trace" id="after"></pre></div></section>
+<div><section class="panel"><h2>已有标注</h2><table class="labels"><tbody id="labels"></tbody></table><div class="result"><strong id="result"></strong><div id="pattern" class="quiet"></div><div id="alternative" class="quiet"></div></div></section>
+<section class="panel"><h2>你的判断</h2><fieldset><legend>这些行为标签符合记录吗？</legend><div class="options" id="codes"></div></fieldset><fieldset><legend>你认可这个窗口的推断类别吗？</legend><div class="options" id="category"></div></fieldset><fieldset id="fieldgroup" hidden><legend>哪些标签需要调整？</legend><div class="options" id="fields"></div></fieldset><label for="note">你的理由或修正建议</label><textarea id="note" rows="3" placeholder="比如，哪一条后续动作支持另一种解释？"></textarea><div class="tools controls"><button class="primary" id="confirm">确认这条复核</button><span class="status" id="itemState" aria-live="polite"></span></div></section></div></div>
+<p id="storageNote" class="status" aria-live="polite"></p>
+<details class="method"><summary>查看本样本的复核汇总</summary><div id="summary"></div></details></main>
+<script id="payload" type="application/json">__REVIEW_PAYLOAD__</script>
+<script>
+"use strict";
+const packet=JSON.parse(document.querySelector("#payload").textContent), cases=packet.cases, storageKey=packet.id, allowed=["agree","partly","disagree","insufficient"], names=["完全认可","部分认可","不认可","证据不足"], fieldNames={operation:"写作操作",function:"委托的任务",object:"任务对象",decision:"实质决策归属",verification:"可见核验",uptake:"作者如何使用回复",prior_own_work:"已有作者草稿"}, qnames={operation:"Q1",function:"Q2",object:"Q2",decision:"Q3",verification:"Q4",uptake:"Q5",prior_own_work:"背景"}, categories={OFFLOADING:"Offloading · 委托工作并保留判断",AUGMENTING:"Augmenting · AI 提供辅助",SURRENDER_LEANING:"Surrender-leaning · 有替代判断的迹象",INDETERMINATE:"Indeterminate · 无法推定",NEUTRAL_MECHANICAL:"Neutral-mechanical · 技术性操作"};
+const $=id=>document.getElementById(id), ids=new Set(cases.map(c=>c.window_id)), empty=()=>({codes:"",category:"",fields:[],note:"",confirmed:false});
+let at=0,answers={}; const elm=(tag,t)=>{const node=document.createElement(tag);if(t!==undefined)node.textContent=t;return node;};
+const requiresChange=r=>r==="partly"||r==="disagree";
+function problem(a){
+ if(!allowed.includes(a.codes)||!allowed.includes(a.category))return "请分别评价行为标签与推断类别。";
+ if(requiresChange(a.codes)&&!a.fields.length)return "请点选至少一个需要调整的标签。";
+ if((requiresChange(a.codes)||requiresChange(a.category))&&!a.note.trim())return "请写一句理由，方便回头定位分歧。";
+ return "";
+}
+function loadData(data){
+ if(!data||data.packet!==storageKey||!data.answers||typeof data.answers!=="object"||Array.isArray(data.answers))throw Error("样本编号或文件格式不符。");
+ const out={};
+ for(const [id,a] of Object.entries(data.answers)){
+  if(!ids.has(id)||!a||![a.codes,a.category].every(x=>x===""||allowed.includes(x))||!Array.isArray(a.fields)||!a.fields.every(x=>Object.hasOwn(fieldNames,x))||new Set(a.fields).size!==a.fields.length||typeof a.note!=="string"||typeof a.confirmed!=="boolean"||(a.confirmed&&problem(a)))throw Error("记录含有无效窗口或选项。");
+  out[id]={codes:a.codes,category:a.category,fields:[...a.fields],note:a.note,confirmed:a.confirmed};
+ }
+ return out;
+}
+try{const old=localStorage.getItem(storageKey);if(old){const data=JSON.parse(old);answers=loadData(data);at=Math.max(0,cases.findIndex(c=>c.window_id===data.position));}}
+catch(e){$("storageNote").textContent="未能恢复本地记录。可以从导出的 JSON 恢复。";}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify({packet:storageKey,answers,position:cases[at].window_id}));$("storageNote").textContent="已保存在当前浏览器。导出 JSON 后可恢复，也可用于报告汇总。";}catch(e){$("storageNote").textContent="当前预览不支持本地保存。请导出 JSON 保留复核记录。";}}
+function answer(){return answers[cases[at].window_id]||empty();}
+function choice(box,type,name,value,label,checked){
+ const l=elm("label");l.className="choice";const input=elm("input");input.type=type;input.name=name;input.value=value;input.checked=!!checked;l.append(input,document.createTextNode(label));box.append(l);
+}
+function updateOverview(){
+ const done=Object.values(answers).filter(a=>a.confirmed), total=done.length;
+ $("count").textContent="已确认 "+total+" / "+cases.length;$("progress").value=total;
+ $("jump").replaceChildren(...cases.map((c,i)=>new Option((answers[c.window_id]?.confirmed?"✓ ":"")+String(i+1).padStart(2,"0")+" · "+c.dataset,i,i===at,i===at)));
+ const table=elm("table");table.className="labels";const head=elm("tr");for(const t of ["",...names])head.append(elm("th",t));table.append(head);
+ for(const [dim,title] of [["codes","行为标签"],["category","推断类别"]]){const row=elm("tr");row.append(elm("th",title));for(const v of allowed)row.append(elm("td",done.filter(a=>a[dim]===v).length));table.append(row);}
+ $("summary").replaceChildren(elm("p","每项以已确认的 "+total+" 个窗口为分母。"),table);
+}
+function show(){
+ const c=cases[at], a=answer(), t=c.trace;
+ $("caseName").textContent=c.dataset+" · "+c.window_id.split("-").slice(1).join("-");
+ $("caseMeta").textContent=({C0:"C0 · 没有可用的后续动作",C1:"C1 · 可见下一轮对话",C2:"C2 · 可见编辑器行为"})[c.coverage]||c.coverage;
+ for(const [k,key] of [["request","request"],["response","response"],["after","next"],["editor","before"],["history","history"]])$(k).textContent=t[key]||"该窗口没有这项记录。";
+ $("editorBox").hidden=c.dataset!=="NIRVANA";$("earlier").hidden=!t.history;$("earlier").open=false;$("editorBox").open=false;
+ $("labels").replaceChildren();
+ for(const [field,code] of Object.entries(c.labels)){
+  const row=elm("tr"),th=elm("th",qnames[field]+" · "+fieldNames[field]),td=elm("td");td.append(elm("strong",code.replaceAll("_"," ")));if(packet.meanings[code])td.append(elm("small",packet.meanings[code]));row.append(th,td);$("labels").append(row);
+ }
+ $("result").textContent=categories[c.category]+" · "+c.rule+(c.strength&&c.strength!=="-"?" ("+c.strength+")":"");
+ $("pattern").textContent="命中条件："+packet.rules[c.rule].pattern;
+ const alt=packet.rules[c.rule].alternative;$("alternative").textContent=alt&&alt!=="–"?"另一种解释："+alt:"";
+ for(const dim of ["codes","category"]){$(dim).replaceChildren();allowed.forEach((v,i)=>choice($(dim),"radio",dim,v,names[i],a[dim]===v));}
+ $("fields").replaceChildren();for(const [f,title] of Object.entries(fieldNames))choice($("fields"),"checkbox","fields",f,title,a.fields.includes(f));$("fieldgroup").hidden=!requiresChange(a.codes);$("note").value=a.note;
+ $("itemState").textContent=a.confirmed?"本条已确认。":(answers[c.window_id]?"草稿，待确认。":"");
+ $("prev").disabled=at===0;$("next").disabled=at===cases.length-1;updateOverview();
+}
+function edit(){
+ const read=group=>$(group).querySelector("input:checked")?.value||"", v=read("codes"), disputed=requiresChange(v);
+ if(!disputed)for(const f of $("fields").querySelectorAll("input"))f.checked=false;
+ const a={codes:v,category:read("category"),fields:Array.from($("fields").querySelectorAll("input:checked"),f=>f.value),note:$("note").value,confirmed:false};
+ answers[cases[at].window_id]=a;$("fieldgroup").hidden=!disputed;$("itemState").textContent="草稿，待确认。";save();updateOverview();return a;
+}
+for(const id of ["codes","category","fields"])$(id).addEventListener("change",edit);$("note").addEventListener("input",edit);
+$("confirm").onclick=()=>{const a=edit(),issue=problem(a);if(issue){$("itemState").textContent=issue;return;}a.confirmed=true;save();updateOverview();$("itemState").textContent="本条已确认。";};
+function move(i){at=i;save();show();window.scrollTo(0,0);}
+$("prev").onclick=()=>move(at-1);$("next").onclick=()=>move(at+1);$("jump").onchange=e=>move(Number(e.target.value));
+$("export").onclick=()=>{const obj={packet:storageKey,position:cases[at].window_id,exported_at:new Date().toISOString(),design:"Single-author review with AI codes visible; quota sample of 30 sessions.",answers};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:"application/json"})),a=elm("a");a.href=url;a.download="CSE216_Author_Review.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$("import").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text()),next=loadData(data);if(Object.keys(answers).length&&!confirm("用所选文件恢复当前样本？当前浏览器的记录将被替换。"))return;answers=next;at=Math.max(0,cases.findIndex(c=>c.window_id===data.position));save();show();}catch(err){$("storageNote").textContent="导入失败："+err.message;}finally{e.target.value="";}};
+document.querySelector(".upload").onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();$("import").click();}};
+show();
+</script></body></html>
