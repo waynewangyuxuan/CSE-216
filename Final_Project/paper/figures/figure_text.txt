@@ -57,10 +57,41 @@ Q5 uptake
 paste, type,
 iterate, leave
 Codes record behavior. Silent reading or thinking leaves no code.
-The writer pasted the whole essay
-Surrender-leaning · strong evidence
-The writer kept and revised one sentence
-Offloading · moderate evidence
+Who made the writing decision?
+528 interactions across NIRVANA (chat and editor) and WildChat (chat only)
+Writer’s request
+What was delegated?
+AI’s response
+Who supplied the idea?
+Writer’s next action
+Was it checked or used?
+Five coding questions → fixed rules
+Asked for a copy-ready essay
+Asked the AI to draft the essay
+The entire reply went into
+an empty editor, unchanged.
+The writer kept one sentence,
+changed its claim, and wrote
+the surrounding paragraph.
+Surrender-leaning
+Offloading
+What the 71 NIRVANA essay sessions show
+Median AI text in the final essay
+Behavior-based surrender-leaning windows
+At least one window
+81%
+None
+0%
+Writers in the first group also felt less ownership.
+When might an editor ask?
+A request on a nearly empty page or a large
+paste followed by little typing flagged
+63.3%
+of surrender-leaning windows.
+Proposed prompt after a large paste
+“Which sentence would you defend or change?”
+Still unknown
+Did writers notice the moment they handed over a decision?
 What the record contains
 Share assigned a category
 Request and AI response only

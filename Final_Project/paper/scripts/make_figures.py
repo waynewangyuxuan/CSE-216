@@ -162,16 +162,80 @@ def fig_anatomy():
 
 
 def fig_worked():
-    fig, ax = canvas(2.89)
-    art = plt.imread(OUT / "assets" / "worked_manuscripts.png")
-    art_height = WIDTH * art.shape[0] / art.shape[1]
-    ax.imshow(art, extent=[0, WIDTH, 0.56, 0.56 + art_height], aspect="auto")
-    for x, title, finding, category in [
-        (1.48, "The writer pasted the whole essay", "Surrender-leaning · strong evidence", "SLb"),
-        (4.55, "The writer kept and revised one sentence", "Offloading · moderate evidence", "OFF"),
-    ]:
-        ax.text(x, 0.39, title, ha="center", va="center", fontsize=8.5, weight="bold", color=INK)
-        ax.text(x, 0.15, finding, ha="center", va="center", fontsize=8.0, color=COL[category])
+    results = json.loads((FP / "analysis/results/mining.json").read_text())
+    groups = results["outcome"]["by_any_SLb"]
+    signal = results["robustness"]["two_triggers_combined"]
+    art = plt.imread(OUT / "assets/worked_manuscripts.png")
+    fig, ax = canvas(5.5)
+    ax.set_ylim(-0.28, 5.22)
+    navy, grey = "#233444", "#4F606D"
+    hairline, pale = "#BAC6CE", "#EDF2F4"
+
+    def label(x, y, text, size=8.1, color=navy, bold=False, align="left"):
+        return ax.text(x, y, text, fontsize=size, color=color, ha=align, va="center",
+                       linespacing=1.24, weight="bold" if bold else "normal")
+
+    def rule(x0, x1, y):
+        ax.plot([x0, x1], [y, y], color=hairline, lw=0.75, zorder=1)
+
+    label(0.03, 5.02, "Who made the writing decision?", 15, bold=True)
+    label(0.04, 4.73, "528 interactions across NIRVANA (chat and editor) and WildChat (chat only)", 8.6)
+    stages = [
+        (0.04, 1.67, "Writer’s request", "What was delegated?"),
+        (2.04, 1.72, "AI’s response", "Who supplied the idea?"),
+        (4.10, 1.86, "Writer’s next action", "Was it checked or used?"),
+    ]
+    for x, width, title, subtitle in stages:
+        ax.add_patch(Rectangle((x, 4.02), width, 0.48, facecolor=pale, edgecolor="none"))
+        label(x + 0.10, 4.34, title, 9.0, bold=True)
+        label(x + 0.10, 4.13, subtitle, 7.6, grey)
+    for x0, x1 in ((1.74, 2.0), (3.79, 4.06)):
+        arrow(ax, (x0, 4.26), (x1, 4.26), color=grey, lw=0.95)
+
+    # The branch belongs to the next action. The examples are illustrative cases,
+    # so no arrow leads from an individual manuscript to the aggregate results.
+    ax.plot([5.0, 5.0, 1.45], [4.02, 3.80, 3.80], lw=0.85, color=grey)
+    for x in (1.45, 4.50):
+        arrow(ax, (x, 3.80), (x, 3.62), color=grey, lw=0.85)
+    rule_label = label(3.0, 3.80, "Five coding questions → fixed rules", 7.6, grey, align="center")
+    rule_label.set_bbox(dict(facecolor="white", edgecolor="none", pad=2.5))
+    label(1.48, 3.46, "Asked for a copy-ready essay", 10.0, bold=True, align="center")
+    label(4.5, 3.46, "Asked the AI to draft the essay", 10.0, bold=True, align="center")
+
+    middle = art.shape[1] // 2
+    for left, right, panel in ((0.07, 1.28, art[:, :middle]), (3.07, 4.28, art[:, middle:])):
+        h = (right - left) * panel.shape[0] / panel.shape[1]
+        ax.imshow(panel, extent=(left, right, 2.88 - h / 2, 2.88 + h / 2), aspect="auto")
+    label(1.32, 2.92, "The entire reply went into\nan empty editor, unchanged.", 8.0)
+    label(4.28, 2.92, "The writer kept one sentence,\nchanged its claim, and wrote\nthe surrounding paragraph.", 7.9)
+    for x, text, color in ((0.13, "Surrender-leaning", COL["SLb"]),
+                           (3.13, "Offloading", COL["OFF"])):
+        ax.plot([x, x + 0.23], [2.28, 2.28], color=color, lw=3)
+        label(x + 0.33, 2.28, text, 10.1, color=color, bold=True)
+
+    rule(0.04, 5.96, 2.06)
+    label(0.04, 1.82, "What the 71 NIRVANA essay sessions show", 11.4, bold=True)
+    ax.plot([3.00, 3.00], [0.45, 1.59], lw=0.7, color=hairline)
+    label(0.04, 1.51, "Median AI text in the final essay", 9.0, bold=True)
+    label(0.04, 1.28, "Behavior-based surrender-leaning windows", 7.5, grey)
+    labels = {True: "At least one window", False: "None"}
+    for y, group in zip((1.01, 0.76), sorted(groups, key=lambda g: not g["any_behavior_SL"])):
+        value = group["median_gpt_final"]
+        label(0.04, y, labels[group["any_behavior_SL"]], 7.7)
+        ax.add_patch(Rectangle((1.32, y - 0.06), 1.07, 0.12, color=pale, lw=0))
+        ax.add_patch(Rectangle((1.32, y - 0.06), 1.07 * value, 0.12, color=COL["SLb"], lw=0))
+        label(2.54, y, f"{value:.0%}", 8.2, bold=True)
+    label(0.04, 0.49, "Writers in the first group also felt less ownership.", 7.4)
+
+    label(3.15, 1.51, "When might an editor ask?", 9.0, bold=True)
+    label(3.15, 1.21, "A request on a nearly empty page or a large\npaste followed by little typing flagged", 7.9)
+    label(3.15, 0.87, f"{signal['SL_caught']:.1%}", 13.4, bold=True)
+    label(3.93, 0.86, "of surrender-leaning windows.", 7.6)
+    label(3.15, 0.49, "Proposed prompt after a large paste", 7.4, grey)
+    label(3.15, 0.29, "“Which sentence would you defend or change?”", 7.7)
+    ax.add_patch(Rectangle((0.04, -0.23), 5.92, 0.27, facecolor=pale, edgecolor="none"))
+    label(0.13, -0.095, "Still unknown", 7.8, bold=True)
+    label(1.07, -0.095, "Did writers notice the moment they handed over a decision?", 8.0)
     save(fig, "worked", dpi=320)
 
 
