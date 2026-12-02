@@ -1,5 +1,7 @@
 # Supplementary materials plan
 
+The November 27 [research evidence index](../Supplementary_Evidence.md) maps the current research archive to the paper's findings. Run `python3 scripts/package_evidence.py` from this directory after rebuilding the PDFs. The archive contains the supplement, codebooks, labels, analysis and supporting project records. It includes both author judgments for each of the 30 reviewed windows. The recovered AI conversation PDFs are in `CSE216_supplement/ai_chat_logs/`.
+
 Every piece of work the paper describes, mapped to where its evidence lives, plus what Wayne still has to do. Paths are relative to the repository root. `scripts/check_supplement.py` verifies that each path below exists and reports whether git tracks it.
 
 Status key: **public** = tracked on branch `final-project`; some are in commits not yet pushed. **local** = exists only on this machine (git-excluded), so an instructor cannot see it through the repository.
@@ -8,6 +10,7 @@ Status key: **public** = tracked on branch `final-project`; some are in commits 
 
 | Paper section | Work described | Evidence | Status |
 |---|---|---|---|
+| Method and Results | Completed label-visible author review of 30 windows | `Final_Project/author_review/reviewed_windows.csv`, `Final_Project/author_review/README.md` | included in archive |
 | Method: data | NIRVANA windows and counts | `Final_Project/data/REPORT.md`, `Final_Project/data/counts.json`, `Final_Project/data/scripts`, `Final_Project/data/decisions.tsv` | public |
 | Method: data | NIRVANA and WildChat raw files and derived windows | `Final_Project/data/raw`, `Final_Project/data/windows.jsonl`, `Final_Project/data/sample.csv`, `Final_Project/data/gold.csv` | local, contains dataset text; do not submit |
 | Method: data | WildChat definition, funnel, screen, audit, sample | `Final_Project/wildchat/DEFINITION.md`, `Final_Project/wildchat/REPORT.md`, `Final_Project/wildchat/results/screen_labels.jsonl`, `Final_Project/wildchat/results/audit_labels.jsonl`, `Final_Project/wildchat/results/selected_conversations.tsv`, `Final_Project/wildchat/scripts` | public |

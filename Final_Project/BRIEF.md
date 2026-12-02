@@ -2,6 +2,8 @@
 
 Read this first, then `PACING.md`. Source: the student's submitted proposal and Milestone 1. The original files, screening data and pilot cases were lost, so numbers below are as reported and unconfirmed.
 
+The course checkout keeps the final assignment text and the latest section-by-section audit in `paper/assignment/Final_Report.md` and `paper/assignment/Canvas_Submission_Check.md`.
+
 **Project:** "Offloading or Surrendering? Mapping Where AI Assistance Substitutes for Thinking in Research Writing." Solo project, CSE 216 / COGS 230, Fall 2026, instructor Imani Munyaka. The course is about practicing research; novelty is not required.
 
 ## Research questions (verbatim)
